@@ -3,225 +3,200 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sparkling water</title>
-<meta name="description" content="Canned sparkling drink.">
+<title>Brand</title>
+<meta name="description" content="">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;800&family=Instrument+Sans:wght@400;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Schibsted+Grotesk:wght@400;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
 <script>
-/* ===== BRAND: the only block the Website Builder edits. =====
-   Fast demo: open index.html?name=Your%20Brand and everything else is derived from the name.
+/* ===== BRAND: the only block the Website Builder edits. Works for any product or service. =====
+   Fast demo: open index.html?name=Your%20Brand&kind=travel%20planner and the rest is derived.
    Full run: paste the Brand identity manager's output into these fields. Empty fields fall back to defaults. */
 window.BRAND = {
-  name: "",            // e.g. "Static"; ?name= in the URL wins
-  tagline: "",         // one line, under 60 characters
-  palette: "",         // "acid", "rust", "ice" or "smoke"; empty = picked from the name
-  flavors: [],         // [{ name: "Yuzu", note: "sharp, bright, 0 g sugar", color: "#d8e04a" }], up to 3
-  price: "",           // e.g. "€24 / 12 cans"
-  checkoutUrl: "",     // Stripe payment link from the Backend Developer
-  supportUrl: "",      // Mazed voice agent link; empty = support section says it calls you back
-  label: "",          // can label from the Vector and logo designer: an image path/URL ("label.png", "label.svg") or inline <svg>, 2:1 wide, wraps once around the 3D can with its centre facing front; empty = drawn from the name
-  logo: ""             // from the Vector and logo designer: inline <svg>...</svg>, or a file path/URL like "logo.svg"; empty = wordmark
+  name: "",        // "Travely"; ?name= in the URL wins
+  kind: "",        // what it is, lowercase, e.g. "travel planner", "coffee subscription", "design studio"; ?kind= wins
+  tagline: "",     // one line, under 70 characters
+  palette: "",     // "acid", "rust", "ice" or "smoke"; empty = picked from the name
+  offer: [],       // up to 3 { title: "Plans in one message", text: "one or two sentences" }
+  price: "",       // e.g. "€9 / month" or "From €40"
+  cta: "",         // button text that says what happens, e.g. "Plan my first trip"
+  ctaUrl: "",      // Stripe link, signup or booking page from the Backend Developer
+  faq: [],         // up to 4 { q: "...", a: "..." }
+  logo: ""         // inline <svg>...</svg> or a path/URL from the Vector and logo designer; empty = wordmark
 };
 </script>
 <style>
 :root {
-  --paper: #f1efe8; --ink: #1d1f1c; --accent: #d8e04a; --muted: #5d615a; --line: #d6d3c8;
-  --font-head: "Unbounded", "Arial Black", sans-serif;
-  --font-body: "Instrument Sans", "Helvetica Neue", Arial, sans-serif;
+  --paper: #f2f3f0; --ink: #1d1f1c; --accent: #d8e04a; --muted: #5d615a; --line: #d6d3c8;
+  --font-head: "Bricolage Grotesque", "Arial Black", sans-serif;
+  --font-body: "Schibsted Grotesk", "Helvetica Neue", Arial, sans-serif;
   --font-mono: "IBM Plex Mono", "Courier New", monospace;
 }
 * { box-sizing: border-box; margin: 0; }
 [hidden] { display: none !important; }
-html { -webkit-text-size-adjust: 100%; }
 body { background: var(--paper); color: var(--ink); font: 400 18px/1.6 var(--font-body); }
 a { color: inherit; }
-:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
 .wrap { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
-.mono { font: 500 14px/1.5 var(--font-mono); letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
+.small { font: 600 14px/1.5 var(--font-body); color: var(--muted); }
+.fig { font: 500 16px/1.5 var(--font-mono); font-variant-numeric: tabular-nums; color: var(--muted); }
+::selection { background: var(--accent); color: var(--ink); }
 
-header { border-bottom: 1px solid var(--line); }
-header .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
-.logo { font: 800 18px/1 var(--font-head); text-decoration: none; letter-spacing: -.01em; display: flex; align-items: center; gap: 8px; }
+header { background: var(--ink); color: var(--paper); border-bottom: 1px solid var(--muted); }
+header .wrap { display: flex; align-items: center; justify-content: space-between; height: 72px; }
+.logo { font: 800 20px/1 var(--font-head); text-decoration: none; display: flex; align-items: center; gap: 8px; }
 .logo svg, .logo img { height: 28px; width: auto; }
-nav a { font: 500 14px/1 var(--font-mono); text-transform: uppercase; text-decoration: none; margin-left: 24px; }
+nav a { font: 600 15px/1 var(--font-body); text-decoration: none; margin-left: 24px; text-underline-offset: 4px; }
 nav a:hover { text-decoration: underline; }
 
 .btn { display: inline-block; font: 600 16px/1 var(--font-body); padding: 16px 24px; border-radius: 999px;
-  background: var(--ink); color: var(--paper); text-decoration: none; border: 0; cursor: pointer;
-  transition: opacity 150ms ease; }
+  background: var(--ink); color: var(--paper); text-decoration: none; transition: opacity 150ms ease; }
 .btn:hover { opacity: .85; }
 .btn.accent { background: var(--accent); color: var(--ink); }
 .btn[aria-disabled="true"] { opacity: .55; cursor: default; }
 
-.hero { display: grid; grid-template-columns: 3fr 2fr; gap: 48px; align-items: center; padding: 64px 0 96px; }
-.hero h1 { font: 800 clamp(48px, 9vw, 120px)/0.95 var(--font-head); letter-spacing: -.03em; overflow-wrap: anywhere; }
-.hero .tag { font-size: 24px; line-height: 1.35; max-width: 30ch; margin: 24px 0 32px; }
-.hero .row { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
-.stage { position: relative; display: flex; justify-content: center; }
-.stage::before { content: ""; position: absolute; inset: 8% 4% 0; background: var(--accent); border-radius: 12px; }
-.stage svg { position: relative; width: min(280px, 70%); height: auto; }
-.stage canvas { position: relative; display: block; width: 100%; height: 480px; cursor: grab; touch-action: pan-y; }
-.stage canvas:active { cursor: grabbing; }
-.stage.is-3d svg { display: none; }
+/* Hero: full-bleed. The brand name is drawn as a dot matrix on a canvas; dots fly into place on load
+   and scatter away from the pointer. The real heading stays in the DOM for screen readers and search. */
+.hero { position: relative; background: var(--ink); color: var(--paper); height: calc(100svh - 72px); min-height: 560px; overflow: hidden; }
+.hero canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: pan-y; }
+.hero .wrap { position: relative; height: 100%; display: flex; flex-direction: column; justify-content: space-between; padding-top: 32px; padding-bottom: 48px; pointer-events: none; }
+.hero .kind { font: 500 clamp(18px, 1.6vw, 22px)/1.3 var(--font-head); color: var(--line); }
+.hero .foot { display: grid; grid-template-columns: 3fr 2fr; gap: 48px; align-items: end; }
+.hero .tag { font: 500 clamp(26px, 3vw, 40px)/1.15 var(--font-head); letter-spacing: -.02em; max-width: 22ch; }
+.hero .row { display: flex; gap: 16px; align-items: center; justify-content: flex-end; flex-wrap: wrap; pointer-events: auto; }
+.hero .fig { color: var(--line); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
-.notice { background: var(--ink); color: var(--paper); }
+.notice { background: var(--accent); }
 .notice .wrap { display: flex; gap: 48px; padding: 16px 24px; overflow: hidden; white-space: nowrap; }
-.notice span { font: 500 14px/1.5 var(--font-mono); text-transform: uppercase; letter-spacing: .06em; }
+.notice span { font: 600 15px/1.5 var(--font-body); }
 
 section { padding: 96px 0; }
-h2 { font: 800 clamp(30px, 4.5vw, 48px)/1.1 var(--font-head); letter-spacing: -.02em; max-width: 18ch; }
+h2 { font: 800 clamp(30px, 4.5vw, 52px)/1.05 var(--font-head); letter-spacing: -.025em; max-width: 16ch; }
 
-.range { display: grid; grid-template-columns: 2fr 3fr; gap: 64px; }
-.range ol { list-style: none; padding: 0; border-top: 1px solid var(--line); }
-.range li { display: grid; grid-template-columns: 72px 1fr auto; gap: 24px; align-items: center; padding: 24px 0; border-bottom: 1px solid var(--line); }
-.range li svg { width: 72px; height: auto; }
-.range h3 { font: 500 24px/1.2 var(--font-head); }
-.range p { color: var(--muted); margin-top: 4px; }
+.offer { display: grid; grid-template-columns: 2fr 3fr; gap: 64px; }
+.offer ul { list-style: none; padding: 0; border-top: 1px solid var(--line); }
+.offer li { padding: 32px 0; border-bottom: 1px solid var(--line); }
+.offer h3 { font: 500 30px/1.15 var(--font-head); letter-spacing: -.015em; }
+.offer p { color: var(--muted); margin-top: 8px; max-width: 52ch; }
 
-.manifesto { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; border-top: 1px solid var(--line); }
-.manifesto blockquote { font: 500 clamp(24px, 3vw, 36px)/1.25 var(--font-head); letter-spacing: -.01em; }
-.facts { display: grid; grid-template-columns: 1fr 1fr; gap: 32px 24px; align-content: start; }
-.facts b { display: block; font: 800 48px/1 var(--font-head); }
+.statement { border-top: 1px solid var(--line); padding-top: 48px; display: grid; grid-template-columns: 3fr 2fr; gap: 64px; }
+.statement blockquote { font: 500 clamp(26px, 3.2vw, 40px)/1.2 var(--font-head); letter-spacing: -.015em; }
 
 .buy { background: var(--ink); color: var(--paper); border-radius: 12px; padding: 64px 48px; display: grid; grid-template-columns: 3fr 2fr; gap: 48px; align-items: end; }
-.buy .mono { color: var(--line); }
-.buy .price { font: 800 clamp(36px, 5vw, 60px)/1 var(--font-head); margin: 16px 0; }
-.support { margin-top: 48px; display: grid; grid-template-columns: 2fr 3fr; gap: 48px; align-items: start; }
-.support p { max-width: 52ch; }
+
+.buy .price { font: 800 clamp(40px, 6vw, 72px)/1 var(--font-head); letter-spacing: -.03em; margin: 16px 0; }
+
+.faq { display: grid; grid-template-columns: 2fr 3fr; gap: 64px; }
+details { border-bottom: 1px solid var(--line); padding: 24px 0; }
+details:first-child { border-top: 1px solid var(--line); }
+summary { font: 600 20px/1.3 var(--font-body); cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: 24px; }
+summary::-webkit-details-marker { display: none; }
+summary svg { flex: none; width: 20px; height: 20px; margin-top: 2px; transition: transform 200ms cubic-bezier(.16,1,.3,1); }
+details[open] summary svg { transform: rotate(45deg); }
+details p { color: var(--muted); margin-top: 12px; max-width: 60ch; }
 
 footer { border-top: 1px solid var(--line); padding: 32px 0 48px; }
 footer .wrap { display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
 
 @media (max-width: 800px) {
-  .hero, .range, .manifesto, .buy, .support { grid-template-columns: 1fr; gap: 32px; }
-  .hero { padding: 32px 0 64px; }
-  .stage { order: -1; }
+  .hero .foot, .offer, .statement, .buy, .faq { grid-template-columns: 1fr; gap: 32px; }
+  .hero .row { justify-content: flex-start; }
   nav a:not(:last-child) { display: none; }
   section { padding: 64px 0; }
   .buy { padding: 48px 24px; }
 }
-@media (prefers-reduced-motion: reduce) { .btn { transition: none; } }
 </style>
 </head>
 <body>
 <header><div class="wrap">
   <a class="logo" href="#top" data-logo></a>
-  <nav aria-label="Main"><a href="#range">Range</a><a href="#about">Why</a><a href="#buy">Buy</a></nav>
+  <nav aria-label="Main"><a href="#offer">What you get</a><a href="#faq">Questions</a><a href="#buy" data-nav-cta>Start</a></nav>
 </div></header>
 
 <main id="top">
-  <div class="wrap hero">
-    <div>
-      <p class="mono" data-batch></p>
-      <h1 data-name></h1>
-      <p class="tag" data-tagline></p>
-      <div class="row">
-        <a class="btn" href="#buy" data-buy-label>Buy a case</a>
-        <span class="mono" data-price-line></span>
+  <div class="hero">
+    <canvas data-field aria-hidden="true"></canvas>
+    <div class="wrap">
+      <h1 class="sr" data-name></h1>
+      <p class="kind" data-kind></p>
+      <div class="foot">
+        <p class="tag" data-tagline></p>
+        <div class="row">
+          <span class="fig" data-price-line></span>
+          <a class="btn accent" href="#buy" data-cta></a>
+        </div>
       </div>
     </div>
-    <div class="stage" data-hero-can></div>
   </div>
 
   <div class="notice" aria-hidden="true"><div class="wrap" data-ticker></div></div>
 
-  <section id="range"><div class="wrap range">
-    <div>
-      <p class="mono">The range</p>
-      <h2>Three flavors. Nothing to decide.</h2>
-    </div>
-    <ol data-flavors></ol>
+  <section id="offer"><div class="wrap offer">
+    <h2 data-offer-title></h2>
+    <ul data-offer></ul>
   </div></section>
 
-  <section id="about"><div class="wrap manifesto">
-    <blockquote data-manifesto></blockquote>
-    <div class="facts">
-      <div><b>0 g</b><span class="mono">Sugar</span></div>
-      <div><b>330 ml</b><span class="mono">Per can</span></div>
-      <div><b>100%</b><span class="mono">Recyclable aluminium</span></div>
-      <div><b>3</b><span class="mono">Flavors, no more</span></div>
-    </div>
+  <section><div class="wrap statement">
+    <blockquote data-statement></blockquote>
+    <p data-statement-sub></p>
   </div></section>
 
   <section id="buy"><div class="wrap">
     <div class="buy">
       <div>
-        <p class="mono">Mixed case, shipped in 2 days</p>
         <p class="price" data-price></p>
         <p data-buy-copy></p>
       </div>
-      <div><a class="btn accent" data-checkout>Buy a case</a></div>
+      <div><a class="btn accent" data-checkout></a></div>
     </div>
-    <div class="support">
-      <h2>Questions? It calls you.</h2>
-      <div>
-        <p data-support-copy></p>
-        <p style="margin-top:24px"><a class="btn" data-support hidden>Talk to support</a></p>
-      </div>
-    </div>
+  </div></section>
+
+  <section id="faq"><div class="wrap faq">
+    <h2>Asked before you could.</h2>
+    <div data-faq></div>
   </div></section>
 </main>
 
 <footer><div class="wrap">
-  <span class="mono" data-copyright></span>
-  <span class="mono">Built by a team of agents and one human</span>
+  <span class="small" data-copyright></span>
+  <span class="small">Built by a team of agents and one human</span>
 </div></footer>
 
 <script>
 (function () {
-  const B = window.BRAND;
-  const q = new URLSearchParams(location.search);
-  const name = (q.get("name") || B.name || "Static").trim().slice(0, 40);
+  const B = window.BRAND, q = new URLSearchParams(location.search);
+  const name = (q.get("name") || B.name || "Northwind").trim().slice(0, 40);
+  const kind = (q.get("kind") || B.kind || "service").trim().slice(0, 40);
 
-  // Same name always gives the same palette and batch number.
   let h = 0; for (const c of name) h = (h * 31 + c.charCodeAt(0)) >>> 0;
   const PALETTES = {
-    acid:  { paper: "#f1efe8", ink: "#1d1f1c", accent: "#d8e04a", muted: "#5d615a", line: "#d6d3c8" },
-    rust:  { paper: "#f3ece4", ink: "#231a17", accent: "#e2552d", muted: "#6a5a52", line: "#dccfc3" },
+    acid:  { paper: "#f2f3f0", ink: "#1d1f1c", accent: "#d8e04a", muted: "#5d615a", line: "#d6d3c8" },
+    rust:  { paper: "#f4f2f1", ink: "#231a17", accent: "#e2552d", muted: "#6a5a52", line: "#dccfc3" },
     ice:   { paper: "#edf1f2", ink: "#14212a", accent: "#7fd3e6", muted: "#56656c", line: "#cfd8db" },
-    smoke: { paper: "#ecebe7", ink: "#191919", accent: "#ff8fb1", muted: "#5f5e5a", line: "#d3d1cb" }
+    smoke: { paper: "#eeeeee", ink: "#191919", accent: "#ff8fb1", muted: "#5f5e5a", line: "#d3d1cb" }
   };
   const keys = Object.keys(PALETTES);
   const pal = PALETTES[q.get("palette") || B.palette] || PALETTES[keys[h % keys.length]];
   for (const k in pal) document.documentElement.style.setProperty("--" + k, pal[k]);
 
-  const flavors = (B.flavors && B.flavors.length ? B.flavors : [
-    { name: "Original", note: "Cold, sharp, unflavored. The control group.", color: pal.paper },
-    { name: "Yuzu", note: "Bright citrus, no sugar, no apology.", color: "#e9d24a" },
-    { name: "Black cherry", note: "Dark fruit for after hours.", color: "#7a2537" }
-  ]).slice(0, 3);
-  const tagline = B.tagline || "Sparkling water for people who read the terms and conditions.";
-  const price = B.price || "€24 / 12 cans";
-  const batch = String(h % 9000 + 1000);
-
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const set = (sel, text) => document.querySelectorAll(sel).forEach(el => { el.textContent = text; });
+  const a = /^[aeiou]/i.test(kind) ? "an" : "a";
 
-  // Code-drawn can: geometry only, no image files. Label colour = flavor colour.
-  // Dark label colours get paper text, light ones get ink text.
-  const lum = hex => { const n = parseInt(String(hex).slice(1), 16); return ((n >> 16 & 255) * 299 + (n >> 8 & 255) * 587 + (n & 255) * 114) / 255000; };
-  function can(color, label, big) {
-    const txt = /^#[0-9a-f]{6}$/i.test(color) && lum(color) < 0.45 ? pal.paper : pal.ink;
-    const id = "c" + Math.random().toString(36).slice(2, 8);
-    return `<svg viewBox="0 0 120 220" role="img" aria-label="${esc(label)} can">
-      <defs><clipPath id="${id}"><rect x="10" y="22" width="100" height="176" rx="14"/></clipPath></defs>
-      <rect x="10" y="22" width="100" height="176" rx="14" fill="${pal.paper}" stroke="${pal.ink}" stroke-width="3"/>
-      <g clip-path="url(#${id})">
-        <rect x="10" y="62" width="100" height="96" fill="${esc(color)}"/>
-        <rect x="22" y="22" width="8" height="176" fill="${pal.paper}" opacity=".45"/>
-        <line x1="10" y1="62" x2="110" y2="62" stroke="${pal.ink}" stroke-width="3"/>
-        <line x1="10" y1="158" x2="110" y2="158" stroke="${pal.ink}" stroke-width="3"/>
-      </g>
-      <path d="M22 22 Q60 6 98 22" fill="${pal.paper}" stroke="${pal.ink}" stroke-width="3"/>
-      <rect x="48" y="12" width="24" height="6" rx="3" fill="${pal.ink}"/>
-      <path d="M22 198 Q60 212 98 198" fill="none" stroke="${pal.ink}" stroke-width="3"/>
-      <text x="60" y="${big ? 116 : 114}" text-anchor="middle" font-family="Unbounded, Arial Black, sans-serif" font-weight="800"
-        font-size="${Math.min(20, 130 / Math.max(label.length, 1))}"${label.length > 7 ? ' textLength="84" lengthAdjust="spacingAndGlyphs"' : ""} fill="${txt}">${esc(label.toUpperCase())}</text>
-      <text x="60" y="186" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8" fill="${pal.ink}">BATCH ${batch}</text>
-      <text x="60" y="44" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8" fill="${pal.ink}">330 ML · 0 G SUGAR</text>
-    </svg>`;
-  }
+  const tagline = B.tagline || "It does the boring part, so you don't have to.";
+  const offer = (B.offer && B.offer.length ? B.offer : [
+    { title: "Set up in one sitting", text: `Tell ${name} what you need once. It remembers, so you never fill in the same form twice.` },
+    { title: "Decisions made for you", text: `${name} picks a sensible default for everything. Change any of it, or leave it and get on with your day.` },
+    { title: "A person when it matters", text: "Routine questions get answered at once. Anything unusual goes to a human, and you're told which one you're talking to." }
+  ]).slice(0, 3);
+  const faq = (B.faq && B.faq.length ? B.faq : [
+    { q: `What exactly is ${name}?`, a: `${name} is ${a} ${kind}. ${tagline}` },
+    { q: "Can I cancel?", a: "Yes, from your account page, in two clicks. No phone call, no retention speech." },
+    { q: "Who is behind it?", a: `A small team, plus a few AI agents that handle the repetitive work. They're labelled as AI wherever you meet them.` }
+  ]).slice(0, 4);
+  const price = B.price || "Free to start";
+  const cta = B.cta || `Try ${name}`;
 
   document.title = `${name}: ${tagline}`;
   document.querySelector('meta[name="description"]').content = tagline;
@@ -230,113 +205,74 @@ footer .wrap { display: flex; justify-content: space-between; gap: 24px; flex-wr
     : logo ? `<img src="${esc(logo)}" alt="${esc(name)} logo">` : esc(name);
   set("[data-name]", name);
   set("[data-tagline]", tagline);
-  set("[data-batch]", `Batch ${batch} · approved for public consumption`);
-  set("[data-price]", price);
+  set("[data-kind]", `${a[0].toUpperCase() + a.slice(1)} ${kind}.`);
+  set("[data-cta]", cta);
+  set("[data-nav-cta]", cta);
   set("[data-price-line]", price);
+  set("[data-price]", price);
+  set("[data-offer-title]", `Three things ${name} takes off your plate.`);
+  set("[data-statement]", `"Most ${kind}s want your attention. ${name} would rather you forgot it was there."`);
+  set("[data-statement-sub]", `That's the whole idea. ${name} runs in the background, does what it said it would, and only asks for you when a decision is actually yours.`);
+  set("[data-buy-copy]", "No setup call, no card to look around. You'll know within a day whether it's for you.");
   set("[data-copyright]", `© ${new Date().getFullYear()} ${name}`);
-  set("[data-manifesto]", `"${name} was designed to be the last decision you make today. It is cold, it is carbonated, and it does not want to be your friend."`);
-  set("[data-buy-copy]", `One of each flavor, four times over. Cancel the subscription whenever you like. ${name} will not take it personally.`);
-  set("[data-support-copy]", B.supportUrl
-    ? `The ${name} support agent answers questions about orders, ingredients, allergens and returns by voice, day or night.`
-    : `Leave your number at checkout and the ${name} voice agent calls you back about orders, ingredients, allergens and returns. It is an AI, and it says so.`);
 
-  document.querySelector("[data-hero-can]").innerHTML = can(flavors[0].color, name, true);
-  // Read by the 3D can below; the SVG stays as the fallback when WebGL or the CDN is unavailable.
-  window.CAN = { name, batch, color: flavors[0].color, flavor: flavors[0].name, pal, logo: /^<svg[\s>]/i.test(logo) ? logo : "", label: (B.label || "").trim() };
-  document.querySelector("[data-flavors]").innerHTML = flavors.map(f =>
-    `<li>${can(f.color, f.name)}<div><h3>${esc(f.name)}</h3><p>${esc(f.note)}</p></div><span class="mono">330 ml</span></li>`).join("");
-
-  const ticks = ["Hydration compliance: mandatory", "Do not shake", `${name} is watching your sugar intake`, "Batch " + batch + " cleared", "Serve below 4°C"];
+  document.querySelector("[data-offer]").innerHTML = offer.map(o =>
+    `<li><div><h3>${esc(o.title)}</h3><p>${esc(o.text)}</p></div></li>`).join("");
+  document.querySelector("[data-faq]").innerHTML = faq.map(f =>
+    `<details><summary>${esc(f.q)}<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v14M3 10h14" stroke="currentColor" stroke-width="2" fill="none"/></svg></summary><p>${esc(f.a)}</p></details>`).join("");
+  const ticks = [`${name} is working`, "Nothing needs you right now", `Built for one thing: ${kind}`, "Cancel in two clicks", "Labelled AI, no surprises"];
   document.querySelector("[data-ticker]").innerHTML = ticks.concat(ticks).map(t => `<span>${esc(t)}</span>`).join("");
 
   const pay = document.querySelector("[data-checkout]");
-  if (/^https:\/\//.test(B.checkoutUrl)) pay.href = B.checkoutUrl;
-  else { pay.setAttribute("aria-disabled", "true"); pay.textContent = "Checkout opens at launch"; }
-  const sup = document.querySelector("[data-support]");
-  if (/^https:\/\//.test(B.supportUrl)) { sup.href = B.supportUrl; sup.hidden = false; }
+  pay.textContent = cta;
+  if (/^https:\/\//.test(B.ctaUrl)) pay.href = B.ctaUrl;
+  else { pay.setAttribute("aria-disabled", "true"); pay.textContent = "Opens at launch"; }
+
+  // Hero: the name as a dot matrix. Dots inside the letters are accent, the rest a faint grid.
+  // On load every dot flies in from a random spot; the pointer pushes dots away and they spring back.
+  const cv = document.querySelector("[data-field]"), g = cv.getContext("2d");
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let dots = [], W = 0, H = 0, ptr = { x: -1e4, y: -1e4 }, first = true;
+  function build() {
+    const r = cv.getBoundingClientRect(), dpr = Math.min(devicePixelRatio || 1, 2);
+    W = r.width; H = r.height; cv.width = W * dpr; cv.height = H * dpr; g.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const m = document.createElement("canvas"); m.width = Math.ceil(W); m.height = Math.ceil(H);
+    const mg = m.getContext("2d"), font = size => `800 ${size}px "Bricolage Grotesque", "Arial Black", sans-serif`;
+    let size = H * 0.5; mg.font = font(size);
+    while (mg.measureText(name).width > W * 0.92 && size > 24) mg.font = font(size *= 0.94);
+    mg.textAlign = "center"; mg.textBaseline = "middle"; mg.fillText(name, W / 2, H * 0.48);
+    const mask = mg.getImageData(0, 0, m.width, m.height).data, step = Math.max(W < 600 ? 5 : 7, W / 120);
+    dots = [];
+    for (let y = step / 2; y < H; y += step) for (let x = step / 2; x < W; x += step) {
+      const on = mask[(Math.floor(y) * m.width + Math.floor(x)) * 4 + 3] > 128;
+      const sx = first && !still ? Math.random() * W : x, sy = first && !still ? Math.random() * H : y;
+      dots.push({ hx: x, hy: y, x: sx, y: sy, vx: 0, vy: 0, on, r: step * (on ? 0.38 : 0.1) });
+    }
+    first = false;
+  }
+  function frame(t) {
+    g.clearRect(0, 0, W, H);
+    const R = Math.min(W, H) * 0.16;
+    for (const d of dots) {
+      const dx = d.x - ptr.x, dy = d.y - ptr.y, dist2 = dx * dx + dy * dy;
+      if (dist2 < R * R) { const n = Math.sqrt(dist2) || 1, f = (1 - n / R) * 3; d.vx += dx / n * f; d.vy += dy / n * f; }
+      const wave = still ? 0 : Math.sin(t / 1100 + d.hx / 90 + d.hy / 140) * 1.2;
+      d.vx += (d.hx - d.x) * 0.045; d.vy += (d.hy + wave - d.y) * 0.045;
+      d.vx *= 0.82; d.vy *= 0.82; d.x += d.vx; d.y += d.vy;
+      g.globalAlpha = d.on ? 1 : 0.35;
+      g.fillStyle = d.on ? pal.accent : pal.muted;
+      g.beginPath(); g.arc(d.x, d.y, d.r, 0, 6.2832); g.fill();
+    }
+    if (!still) requestAnimationFrame(frame);
+  }
+  const hero = document.querySelector(".hero");
+  hero.addEventListener("pointermove", e => { const r = cv.getBoundingClientRect(); ptr = { x: e.clientX - r.left, y: e.clientY - r.top }; if (still) frame(0); });
+  hero.addEventListener("pointerleave", () => { ptr = { x: -1e4, y: -1e4 }; if (still) { for (const d of dots) { d.x = d.hx; d.y = d.hy; } frame(0); } });
+  document.fonts.ready.then(() => {
+    build(); requestAnimationFrame(frame);
+    new ResizeObserver(() => { build(); if (still) frame(0); }).observe(cv);
+  });
 })();
-</script>
-<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/" } }</script>
-<script type="module">
-// Real 3D can (Three.js): metal body from a lathe profile, label painted from BRAND on a canvas. Drag to turn it.
-import * as THREE from "three";
-import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
-
-const C = window.CAN, stage = document.querySelector("[data-hero-can]");
-const lum = hex => { const n = parseInt(hex.slice(1), 16); return ((n >> 16 & 255) * 299 + (n >> 8 & 255) * 587 + (n & 255) * 114) / 255000; };
-
-async function labelTexture() {
-  if (C.label) { // the Vector designer's own label artwork
-    const img = new Image();
-    img.src = /^<svg[\s>]/i.test(C.label) ? "data:image/svg+xml;charset=utf-8," + encodeURIComponent(C.label) : C.label;
-    try {
-      await img.decode();
-      const c = document.createElement("canvas"); c.width = 2048; c.height = 1024;
-      c.getContext("2d").drawImage(img, 0, 0, 2048, 1024);
-      const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t;
-    } catch (e) { console.warn("label image failed to load, drawing one from the name", e); }
-  }
-  await document.fonts.ready;
-  const c = document.createElement("canvas"); c.width = 2048; c.height = 1024;
-  const g = c.getContext("2d"), P = C.pal;
-  g.fillStyle = P.paper; g.fillRect(0, 0, 2048, 1024);
-  g.fillStyle = C.color; g.fillRect(0, 260, 2048, 500);
-  g.fillStyle = P.ink; g.fillRect(0, 252, 2048, 10); g.fillRect(0, 758, 2048, 10);
-  const txt = /^#[0-9a-f]{6}$/i.test(C.color) && lum(C.color) < 0.45 ? P.paper : P.ink;
-  // Name on the front, small print on the back.
-  for (const x of [1024]) {
-    g.fillStyle = txt; g.textAlign = "center"; g.textBaseline = "middle";
-    let size = 260; g.font = `800 ${size}px Unbounded, "Arial Black", sans-serif`;
-    while (g.measureText(C.name.toUpperCase()).width > 680 && size > 60) g.font = `800 ${size -= 10}px Unbounded, "Arial Black", sans-serif`;
-    g.fillText(C.name.toUpperCase(), x, 510);
-    g.fillStyle = P.ink; g.font = '500 44px "IBM Plex Mono", monospace';
-    g.fillText("330 ML · 0 G SUGAR", x, 150);
-    g.font = '500 36px "IBM Plex Mono", monospace';
-    ["APPROVED FOR", "PUBLIC", "CONSUMPTION", "DO NOT SHAKE"].forEach((l, i) => g.fillText(l, 0, 420 + i * 56) || g.fillText(l, 2048, 420 + i * 56));
-    g.font = '500 44px "IBM Plex Mono", monospace';
-    g.fillText(`BATCH ${C.batch} · ${C.flavor.toUpperCase()}`, x, 880);
-  }
-  if (C.logo) {
-    const img = new Image();
-    img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(C.logo);
-    try { await img.decode(); for (const x of [-90, 934, 1958]) g.drawImage(img, x, 40, 180, 180); /* 0 and 2048 are the same seam */ } catch (e) {}
-  }
-  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t;
-}
-
-try {
-  const canvas = document.createElement("canvas");
-  canvas.setAttribute("role", "img"); canvas.setAttribute("aria-label", `${C.name} can, drag to turn`);
-  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
-  renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  const scene = new THREE.Scene(), pmrem = new THREE.PMREMGenerator(renderer);
-  scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
-  const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 100); camera.position.set(0, 0.3, 11);
-  const key = new THREE.DirectionalLight(0xffffff, 1.2); key.position.set(3, 4, 5); scene.add(key);
-
-  const can = new THREE.Group(); scene.add(can);
-  const metal = new THREE.MeshStandardMaterial({ color: 0xd9dadc, metalness: 1, roughness: 0.28 });
-  // Profile of a 330 ml can (radius, height): domed base, straight wall, shoulder, neck, rim.
-  const prof = [[0, .12], [.55, .02], [.9, 0], [.97, .06], [1, .2], [1, 3.3], [.93, 3.55], [.86, 3.66], [.88, 3.72], [.84, 3.74], [.8, 3.66], [0, 3.66]]
-    .map(([x, y]) => new THREE.Vector2(x, y - 1.87));
-  can.add(new THREE.Mesh(new THREE.LatheGeometry(prof, 96), metal));
-  const label = new THREE.Mesh(new THREE.CylinderGeometry(1.004, 1.004, 3.04, 128, 1, true),
-    new THREE.MeshStandardMaterial({ map: await labelTexture(), metalness: 0.35, roughness: 0.32 }));
-  label.position.y = -0.12; can.add(label);
-  const tab = new THREE.Mesh(new THREE.BoxGeometry(.32, .02, .62), metal); tab.position.set(0, 1.8, .18); can.add(tab);
-  can.rotation.set(0.08, 3.05, -0.06);
-
-  stage.prepend(canvas); stage.classList.add("is-3d");
-  const size = () => { const w = canvas.clientWidth, h = canvas.clientHeight;
-    renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); };
-  new ResizeObserver(size).observe(canvas); size();
-
-  let drag = null, spin = matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 0.004;
-  canvas.addEventListener("pointerdown", e => { drag = e.clientX; canvas.setPointerCapture(e.pointerId); });
-  canvas.addEventListener("pointermove", e => { if (drag !== null) { can.rotation.y += (e.clientX - drag) * 0.01; drag = e.clientX; } });
-  canvas.addEventListener("pointerup", () => { drag = null; });
-  renderer.setAnimationLoop(() => { if (drag === null) can.rotation.y += spin; renderer.render(scene, camera); });
-} catch (e) { console.warn("3D can unavailable, showing the SVG can", e); }
 </script>
 </body>
 </html>

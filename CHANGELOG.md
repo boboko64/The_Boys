@@ -49,3 +49,8 @@ Updates:
 
 - Added `site/brand.html`, a site template for any product or service with an interactive dot-field hero. Checked with Impeccable (no findings) and the brand-web-design lint (score 0).
 - `website-builder`: demo mode picks `site/index.html` for drinks and `site/brand.html` for everything else.
+
+## 2026-12-18 (one template)
+
+- Removed the drink template. `site/brand.html` is now `site/index.html`, the only template.
+- `website-builder`: demo mode sets `name`, `kind` and `logo` in `site/index.html`.
