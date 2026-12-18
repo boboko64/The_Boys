@@ -28,3 +28,14 @@ Updates:
 - README: added the pitch, a team diagram and the Mazed voice support section.
 - Added `mazed-customer-support`, the Mazed customer support bot.
 - `site/index.html`: the hero can is now 3D (Three.js) and takes the Vector designer's label through `BRAND.label`. `website-builder` demo mode sets `label` too.
+
+## 2026-12-18 (Halcyon demo)
+
+- Added `demo/halcyon/`, the guided run for Halcyon, a canned sparkling drink.
+- Added [`demo/README.md`](demo/README.md) so a judge can find each bot's output.
+- Root README links to that demo. The team explanation is unchanged.
+
+## 2026-12-18 (Halcyon Stripe test links)
+
+- The published pack buttons open Stripe test payment links. No live payment is taken.
+- The on-page note says checkout uses Stripe test mode.
