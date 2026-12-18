@@ -48,10 +48,10 @@ nav a:hover { text-decoration: underline; }
 
 .btn { display: inline-block; font: 600 16px/1 var(--font-body); padding: 16px 24px; border-radius: 999px;
   background: var(--ink); color: var(--paper); text-decoration: none; border: 0; cursor: pointer;
-  transition: transform 150ms ease, opacity 150ms ease; }
-.btn:hover { transform: translateY(-2px); }
+  transition: opacity 150ms ease; }
+.btn:hover { opacity: .85; }
 .btn.accent { background: var(--accent); color: var(--ink); }
-.btn[aria-disabled="true"] { opacity: .55; cursor: default; transform: none; }
+.btn[aria-disabled="true"] { opacity: .55; cursor: default; }
 
 .hero { display: grid; grid-template-columns: 3fr 2fr; gap: 48px; align-items: center; padding: 64px 0 96px; }
 .hero h1 { font: 800 clamp(48px, 9vw, 120px)/0.95 var(--font-head); letter-spacing: -.03em; overflow-wrap: anywhere; }
