@@ -42,7 +42,20 @@ The Mazed customer support bot starts the moment the brand identity exists, with
 
 Mazed doesn't take inbound calls yet, so the agent calls the customer instead. In the demo, the Mazed agent phones the presenter's number and answers questions in the new brand's voice.
 
-## The site template
+## The site templates
+
+There are two, and demo mode picks one from the product:
+
+| Template | For | Hero |
+| --- | --- | --- |
+| [`site/index.html`](site/index.html) | Canned or bottled drinks | A 3D can you can drag to turn, wrapped in the brand's label |
+| [`site/brand.html`](site/brand.html) | Any other product or service | The brand's initial drawn in dots that scatter away from the pointer and spring back |
+
+Preview either one without a bot: `site/index.html?name=Static` or `site/brand.html?name=Travely&kind=travel%20planner`.
+
+The general template's `BRAND` block takes `name`, `kind`, `tagline`, `palette`, up to 3 `offer` items, `price`, `cta`, `ctaUrl`, up to 4 `faq` items and `logo`. Empty fields fall back to copy derived from the name and kind. It passes Impeccable's detector with no findings and scores 0 on the brand-web-design lint.
+
+### Drink template
 
 [`site/index.html`](site/index.html) is one self-contained file with no build step. The hero is a real 3D can (Three.js): a metal body you can drag to turn, wrapped in the brand's label. The flavor list uses code-drawn SVG cans, which also stand in for the 3D can if WebGL is unavailable. This is what makes the live demo fast. The Website Builder doesn't design from scratch. It fills one `BRAND` block, and everything else follows from it.
 
@@ -58,7 +71,7 @@ The design follows [`brand-web-design`](.cursor/skills/brand-web-design/SKILL.md
 | [`demo/`](demo/README.md) | Halcyon, the finished guided run, with a guide for judges |
 | [`bots/`](bots/) | Each bot's role, word for word as it runs in Grok |
 | [`team.json`](team.json) | The same roster in machine-readable form |
-| [`site/index.html`](site/index.html) | The demo site template the Website Builder fills |
+| [`site/index.html`](site/index.html), [`site/brand.html`](site/brand.html) | The demo site templates the Website Builder fills: drinks, and everything else |
 | [`.cursor/skills/brand-web-design/`](.cursor/skills/brand-web-design/SKILL.md) | Design rules every page must pass |
 | `.agents/skills/`, `.grok/skills/` | Marketing skills used by the marketing agents ([coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills), pinned in `skills-lock.json`) |
 | [`CHANGELOG.md`](CHANGELOG.md) | Snapshot history |

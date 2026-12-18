@@ -44,3 +44,8 @@ Updates:
 
 - Removed `demo/halcyon/site/` and `demo/halcyon/site-dark/` and their screenshots. `site-publish/` is the one Halcyon site, live at halcyon-b4bc.apps.grok.bot.
 - The live site is public, and the Mazed agent is configured and calls the customer. README, `demo/README.md` and the support file now say so.
+
+## 2026-12-18 (general template)
+
+- Added `site/brand.html`, a site template for any product or service with an interactive dot-field hero. Checked with Impeccable (no findings) and the brand-web-design lint (score 0).
+- `website-builder`: demo mode picks `site/index.html` for drinks and `site/brand.html` for everything else.
