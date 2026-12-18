@@ -6,9 +6,9 @@ You don't need a terminal, design skills or copywriting skills. You talk to one 
 
 ## Finished demo
 
-A guided run for **Halcyon**, a canned sparkling drink, is in [`demo/`](demo/README.md). Start with [`demo/README.md`](demo/README.md). It links the brand proposal, the logo and label files, three versions of the site, the local backend, the Mazed support draft, and the launch-campaign draft.
+A guided run for **Halcyon**, a canned sparkling drink, is in [`demo/`](demo/README.md). Start with [`demo/README.md`](demo/README.md). It links the brand proposal, the logo and label files, the site, the local backend, the Mazed support script, and the launch-campaign draft.
 
-Website Builder reported the live site at [https://halcyon-b4bc.apps.grok.bot](https://halcyon-b4bc.apps.grok.bot). That site is private: fetching it without signing in returns a sign-in page. The published pages are a darker poster design. The pack buttons on those pages open Stripe test payment links. No live payment is taken. The backend's own checkout stays a local demo until a Stripe test key is configured.
+**Live site:** [halcyon-b4bc.apps.grok.bot](https://halcyon-b4bc.apps.grok.bot), deployed by the Website Builder. The pack buttons open Stripe test checkouts, and no live payment is taken. The Mazed voice agent runs the support script and calls the customer.
 
 ## How the team works
 

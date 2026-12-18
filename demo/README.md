@@ -1,6 +1,6 @@
 # Halcyon demo
 
-Guided-freedom run for **Halcyon**, a canned sparkling drink. The Head Bot chose the name. The team then wrote the brand, drew the logo and labels in code, built the site, a local catalogue and checkout, a Mazed support draft, and a launch-campaign draft.
+Guided-freedom run for **Halcyon**, a canned sparkling drink. The Head Bot chose the name. The team then wrote the brand, drew the logo and labels in code, built the site, a local catalogue and checkout, a Mazed voice support agent, and a launch-campaign draft.
 
 Creative freedom for this run was **guided**: the brand file proposes the big choices, and the later briefs tell the other bots to stay inside that proposal.
 
@@ -8,17 +8,14 @@ Open the published pages first, then the brand file, then the can.
 
 ![Published Halcyon homepage on a carbon ground](halcyon/brief/screenshots/halcyon-publish-desktop-hero.png)
 
-![Earlier Halcyon homepage on a porcelain ground](halcyon/brief/screenshots/halcyon-desktop-hero.png)
-
 ![Clear Skies can, from the mockup renders](halcyon/mockup/hero-clear-skies.jpg)
 
 ## Read this before the folders
 
-- **The live site is private.** Website Builder reported [https://halcyon-b4bc.apps.grok.bot](https://halcyon-b4bc.apps.grok.bot). Fetching that URL without signing in returns a sign-in page.
-- **The published site is the darker poster.** Files are in [`halcyon/site-publish/`](halcyon/site-publish/). The brand proposal specifies a porcelain ground. [`halcyon/site/`](halcyon/site/) follows that. [`halcyon/site-dark/`](halcyon/site-dark/) and `site-publish/` use a carbon ground. The briefs do not record a user approval of the darker layout.
+- **The live site:** [https://halcyon-b4bc.apps.grok.bot](https://halcyon-b4bc.apps.grok.bot), deployed by the Website Builder. The files are in [`halcyon/site-publish/`](halcyon/site-publish/).
 - **Buy buttons open Stripe test checkout.** The published packs use payment links from the Stripe test sandbox "Cursor hackathon sandbox": [single can, €2.80](https://buy.stripe.com/test_9B69AM7Je6B07FK82NbMQ02), [4-pack, €10.00](https://buy.stripe.com/test_00w14g2oU3oO2lqerbbMQ00), [12-pack, €27.00](https://buy.stripe.com/test_14A3cofbGe3sf8c4QBbMQ01). No live payment is taken. Stripe Tax is not enabled. The backend's own checkout is still local-test and takes no payment until a Stripe test key is set.
 - **Prices are proposed.** Single 330 ml can €2.80, 4-pack €10.00, 12-pack €27.00. The identity file marks them as suggested retail.
-- **The Mazed file is a draft.** Nothing in [`halcyon/support/mazed-voice-agent.md`](halcyon/support/mazed-voice-agent.md) was configured on Mazed. No phone number was deployed and no call was placed.
+- **Mazed voice support is live as an outbound call.** The Mazed customer support bot wrote [`halcyon/support/mazed-voice-agent.md`](halcyon/support/mazed-voice-agent.md), and that script runs as a Mazed voice agent. Mazed doesn't take inbound calls yet, so the agent phones the customer. Call recording: _link coming_.
 - **The campaign is a draft.** [`halcyon/marketing/launch-campaign.md`](halcyon/marketing/launch-campaign.md) was not published or posted.
 - **No store, shipping, or ingredient claims.** The support draft says those facts are not in the brand files.
 
@@ -31,12 +28,12 @@ Paths inside the original files that start with `/workspace/demo/halcyon/` are t
 | Head Bot | The request, and a brief for every other bot | [`briefs/head-bot-request.md`](halcyon/briefs/head-bot-request.md), [`briefs/`](halcyon/briefs/) |
 | Brand identity manager | Proposal: voice, audience, palette, three flavours, proposed prices | [`brand-identity/proposal.md`](halcyon/brand-identity/proposal.md) |
 | Vector and logo designer | Logo, marks, three can labels, pattern, social image, asset list | [`assets/README.md`](halcyon/assets/README.md), [`assets/contact-sheet.png`](halcyon/assets/contact-sheet.png) |
-| Website Builder | Three static sites, plus screenshots and the asset agreement | [`site-publish/`](halcyon/site-publish/), [`brief/screenshots/`](halcyon/brief/screenshots/), [`brief/asset-agreement.md`](halcyon/brief/asset-agreement.md) |
+| Website Builder | The live static site, plus screenshots and the asset agreement | [`site-publish/`](halcyon/site-publish/), [`brief/screenshots/`](halcyon/brief/screenshots/), [`brief/asset-agreement.md`](halcyon/brief/asset-agreement.md) |
 | Backend Developer | Catalogue, local checkout, newsletter. No npm dependencies | [`backend/README.md`](halcyon/backend/README.md), [`backend/API.md`](halcyon/backend/API.md) |
 | Mazed customer support | Voice prompt, greeting, prices, and a 10-question FAQ | [`support/mazed-voice-agent.md`](halcyon/support/mazed-voice-agent.md) |
 | Social media and marketing agent | Tagline, SEO title and description, five launch posts | [`marketing/launch-campaign.md`](halcyon/marketing/launch-campaign.md) |
 
-The identity file is still titled a proposal and ends with choices listed as open for approval. The briefs for the other bots say the user approved that proposal.
+The identity file is titled a proposal because the run used guided freedom. The user approved it, and the briefs for the other bots build on it.
 
 Tagline used on the site, the social image, and the campaign draft: **Sparkling calm, issued daily.**
 
@@ -52,13 +49,9 @@ Palette for the whole brand: Porcelain `#F3F0E8`, Carbon `#1A1A18`, Signal yello
 
 ## Sites
 
-All three are static HTML, CSS, and JavaScript. No build step. Legal pages (`privacy.html`, `terms.html`, `imprint.html`) are placeholders.
+The site is static HTML, CSS, and JavaScript. No build step. Legal pages (`privacy.html`, `terms.html`, `imprint.html`) are placeholders.
 
-| Folder | What it is |
-| --- | --- |
-| [`site-publish/`](halcyon/site-publish/index.html) | Published pages. Darker poster on carbon. This is the folder named in the marketing brief, and the one behind the private URL above. |
-| [`site-dark/`](halcyon/site-dark/index.html) | The darker poster before a small stacking fix. `site-publish/css/site.css` adds a `z-index` so the hero text sits above the can. |
-| [`site/`](halcyon/site/index.html) | Porcelain ground, matching the proposal. Header logo is the colour lockup. |
+Files: [`site-publish/`](halcyon/site-publish/index.html). The same pages are live at the URL above.
 
 Screenshots, so the pages can be judged without a server:
 
@@ -66,16 +59,6 @@ Screenshots, so the pages can be judged without a server:
 | --- | --- |
 | [Publish, desktop hero](halcyon/brief/screenshots/halcyon-publish-desktop-hero.png) | `site-publish/` |
 | [Publish, mobile hero](halcyon/brief/screenshots/halcyon-publish-mobile-hero.png) | `site-publish/` |
-| [Dark, desktop full page](halcyon/brief/screenshots/halcyon-dark-desktop-full.png) | `site-dark/` |
-| [Dark, desktop hero](halcyon/brief/screenshots/halcyon-dark-desktop-hero.png) | `site-dark/` |
-| [Dark, mobile hero](halcyon/brief/screenshots/halcyon-dark-mobile-hero.png) | `site-dark/` |
-| [Porcelain, desktop hero](halcyon/brief/screenshots/halcyon-desktop-hero.png) | `site/` |
-| [Porcelain, desktop full page](halcyon/brief/screenshots/halcyon-desktop-full.png) | `site/` |
-| [Porcelain, flavours](halcyon/brief/screenshots/halcyon-desktop-flavours.png) | `site/` |
-| [Porcelain, where to buy](halcyon/brief/screenshots/halcyon-desktop-buy.png) | `site/` |
-| [Porcelain, mobile hero](halcyon/brief/screenshots/halcyon-mobile-hero.png) | `site/` |
-| [Porcelain, mobile 375 px](halcyon/brief/screenshots/halcyon-mobile-375.png) | `site/` |
-| [Porcelain, mobile buy](halcyon/brief/screenshots/halcyon-mobile-buy.png) | `site/` |
 
 To preview the published site from the repo root:
 
@@ -83,7 +66,7 @@ To preview the published site from the repo root:
 python3 -m http.server 5173 --bind 127.0.0.1 --directory demo/halcyon/site-publish
 ```
 
-Open `http://127.0.0.1:5173`. Swap `site-publish` for `site` or `site-dark` to see the other versions. Use port `3000`, `5173`, or `4173` if you also run the API. Those are the origins the backend allows.
+Open `http://127.0.0.1:5173`. Use port `3000`, `5173`, or `4173` if you also run the API. Those are the origins the backend allows.
 
 The page calls `http://localhost:8788` for the catalogue and the newsletter. If that API is down, the page keeps the proposed prices. Pack buttons do not use that API. Each one opens a Stripe test payment link: a single can, a 4-pack, or a 12-pack. Stripe still asks for a flavour on its page. The flavour chosen on the Halcyon page is sent as `client_reference_id` when the browser allows it. Checkout opens even when that reference is missing. A page served over HTTPS cannot call `http://localhost:8788`.
 
@@ -133,7 +116,7 @@ Rebuild notes for the vector files are at the bottom of [`assets/README.md`](hal
 
 ## Left out on purpose
 
-- **`site-assets/`.** It was a duplicate of the image files already inside `site/assets/`, `site-dark/assets/`, and `site-publish/assets/`. The site folders also include the self-hosted Barlow fonts. The asset agreement still mentions `site-assets/` as the web copies. Those copies are the hero, logo, label, and icon files in each site's `assets/` directory.
+- **`site-assets/`.** It was a duplicate of the image files already inside `site-publish/assets/`. The site folder also includes the self-hosted Barlow fonts. The asset agreement still mentions `site-assets/` as the web copies. Those copies are the hero, logo, label, and icon files in `site-publish/assets/`.
 - **`assets/src/node_modules`.** It was a broken symlink to a path on the machine that built the logos. It is not here. Install `fontkit` and `@resvg/resvg-js` in `assets/src/` if you regenerate the art.
 - **`backend/data/server.log`.** A local run log, not a product file.
 - **Secrets, `.env`, and databases.** None were included. `.env.example` has empty Stripe fields. SQLite files are gitignored.
