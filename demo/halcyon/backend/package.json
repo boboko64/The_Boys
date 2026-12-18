@@ -1,0 +1,13 @@
+{
+  "name": "halcyon-backend",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Halcyon backend: product catalogue, Stripe test checkout (local fallback), newsletter signup. Node.js, built-in SQLite, zero dependencies.",
+  "engines": { "node": ">=22.13" },
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "test": "node --disable-warning=ExperimentalWarning --test test/*.test.js"
+  }
+}
