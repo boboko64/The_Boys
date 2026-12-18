@@ -44,9 +44,9 @@ Mazed doesn't take inbound calls yet, so the agent calls the customer instead. I
 
 ## The site template
 
-[`site/index.html`](site/index.html) is one self-contained file: HTML, CSS and code-drawn SVG cans, with no build step and no image files. This is what makes the live demo fast. The Website Builder doesn't design from scratch. It fills one `BRAND` block, and everything else follows from it.
+[`site/index.html`](site/index.html) is one self-contained file with no build step. The hero is a real 3D can (Three.js): a metal body you can drag to turn, wrapped in the brand's label. The flavor list uses code-drawn SVG cans, which also stand in for the 3D can if WebGL is unavailable. This is what makes the live demo fast. The Website Builder doesn't design from scratch. It fills one `BRAND` block, and everything else follows from it.
 
-- **Demo mode (a few minutes instead of 30):** tell the Head Bot "demo mode". The Website Builder skips design and only sets `name` and `logo` in the template. The palette, can art, batch number and copy are derived from the name. To preview without any bot, open `site/index.html?name=Static`.
+- **Demo mode (a few minutes instead of 30):** tell the Head Bot "demo mode". The Website Builder skips design and only sets `name`, `logo` and `label` in the template. `label` is the Vector designer's can artwork (2:1, centre faces front); if it's empty, a label is drawn from the name. The palette, can art, batch number and copy are derived from the name. To preview without any bot, open `site/index.html?name=Static`.
 - **Full run:** the Website Builder pastes the Brand identity manager's output into the `BRAND` block at the top of the file: `name`, `tagline`, `palette`, up to 3 `flavors` with colours, `price`, `checkoutUrl` (the Stripe payment link from the Backend Developer), `supportUrl` (Mazed) and `logo` (the Vector designer's SVG).
 
 The design follows [`brand-web-design`](.cursor/skills/brand-web-design/SKILL.md): a 60-30-10 colour split, a strict type scale, left-aligned 60/40 layouts, no purple gradients, no glassmorphism, no emoji icons and no "Get started" buttons. It scores 1 ("clean") on that skill's vibe-coding lint and works at 375 px wide.
