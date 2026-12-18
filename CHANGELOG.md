@@ -20,3 +20,10 @@ Updates:
 - Restored `brand-web-design`. `.cursor/skills/brand-web-design/SKILL.md` contained only `404: Not Found`. It is now the skill from `boboko64/Hackathon-agents` at `.agents/skills/brand-web-design/SKILL.md` (frontmatter name `brand-web-design`). The same `SKILL.md` is at `.agents/skills/brand-web-design/SKILL.md`, `.grok/skills/brand-web-design/SKILL.md`, and `.claude/skills/brand-web-design/SKILL.md`. The source folder has no companion files.
 - Set the `head-bot` `role` in `team.json` to the role paragraph in `bots/head-bot.md`. The other five bot roles already matched their `bots/<slug>.md` files.
 - `.agents/skills/README.md` lists the skills in that directory.
+
+## 2026-12-18 (demo template)
+
+- Added `site/index.html`, a one-file site template the Website Builder fills from a `BRAND` block, or from `?name=` alone.
+- `website-builder`: the role now starts from the template.
+- README: added the pitch, a team diagram and the Mazed voice support section.
+- Added `mazed-customer-support`, the Mazed customer support bot.

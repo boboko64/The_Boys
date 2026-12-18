@@ -1,17 +1,64 @@
 # The Boys
 
-Versioned snapshot of the Grok Bot team. The current snapshot date is **2026-12-18**, recorded as `snapshotDate` in [`team.json`](team.json).
+**Say a brand name. Get a brand.** The Boys is a team of AI agents built on Grok. You tell the Head Bot one thing, such as "a sparkling drink called Static". The team then builds the brand identity, logo and vector art, a live website, a backend with payments, a social media launch plan, and a voice support agent on [Mazed](https://www.mazed.ai) that phones your customers.
 
-Each bot's live description is copied exactly, in two places that must stay identical:
+You don't need a terminal, design skills or copywriting skills. You talk to one bot, and it runs the other six.
 
-- [`team.json`](team.json) is the machine-readable manifest (`name`, `slug`, `role`, plus the snapshot date).
-- [`bots/<slug>.md`](bots/) is the same role text, one file per bot, so a wording change shows up as a diff against that file.
+## How the team works
 
-Nothing in this repository is a secret. Do not add tokens, internal ids, or hosted-bot configuration.
+```mermaid
+flowchart LR
+    U([You: brand name + product]) --> H[Head Bot]
+    H -->|name, product, creative freedom| B[Brand identity manager]
+    B -->|colours, voice, audience, pricing| V[Vector and logo designer]
+    B --> W[Website Builder]
+    B --> D[Backend Developer]
+    B --> M[Mazed customer support]
+    W & D & S -->|facts| M
+    V <-->|asset sizes and formats| W
+    D -->|checkout link| W
+    V -->|assets| S[Social media and marketing agent]
+    B --> S
+    M -->|call script| Z[(Mazed voice agent)]
+    Z -.->|calls the customer| C([Customer])
+    W & D & S & Z --> H
+    H -->|one summary with every link| U
+```
+
+1. **Head Bot** asks how much creative freedom the team has: full, guided or strict. It then briefs every bot and reports back in one summary.
+2. **Brand identity manager** decides the brand first. Nothing else starts until it's done.
+3. **In parallel:** the Vector and logo designer draws the logo and art in code (no AI images), the Website Builder fills the site template, the Backend Developer sets up Stripe and Supabase on free tiers, and the **Mazed customer support** bot gathers their facts for the voice agent.
+4. **Social media and marketing agent** turns the brand and its assets into a launch campaign.
+
+## Mazed voice support
+
+The Mazed customer support bot starts the moment the brand identity exists, without waiting for the website. It collects what the other agents produce (brand voice, products, prices, shipping, checkout) and answers customer questions from those facts only, so the voice agent can't make up an ingredient or a refund policy. It handles orders, ingredients, allergens and returns.
+
+Mazed doesn't take inbound calls yet, so the agent calls the customer instead. In the demo, the Mazed agent phones the presenter's number and answers questions in the new brand's voice.
+
+## The site template
+
+[`site/index.html`](site/index.html) is one self-contained file: HTML, CSS and code-drawn SVG cans, with no build step and no image files. This is what makes the live demo fast. The Website Builder doesn't design from scratch. It fills one `BRAND` block, and everything else follows from it.
+
+- **Demo mode (a few minutes instead of 30):** tell the Head Bot "demo mode". The Website Builder skips design and only sets `name` and `logo` in the template. The palette, can art, batch number and copy are derived from the name. To preview without any bot, open `site/index.html?name=Static`.
+- **Full run:** the Website Builder pastes the Brand identity manager's output into the `BRAND` block at the top of the file: `name`, `tagline`, `palette`, up to 3 `flavors` with colours, `price`, `checkoutUrl` (the Stripe payment link from the Backend Developer), `supportUrl` (Mazed) and `logo` (the Vector designer's SVG).
+
+The design follows [`brand-web-design`](.cursor/skills/brand-web-design/SKILL.md): a 60-30-10 colour split, a strict type scale, left-aligned 60/40 layouts, no purple gradients, no glassmorphism, no emoji icons and no "Get started" buttons. It scores 1 ("clean") on that skill's vibe-coding lint and works at 375 px wide.
+
+## What's in the repo
+
+| Path | What it is |
+| --- | --- |
+| [`bots/`](bots/) | Each bot's role, word for word as it runs in Grok |
+| [`team.json`](team.json) | The same roster in machine-readable form |
+| [`site/index.html`](site/index.html) | The demo site template the Website Builder fills |
+| [`.cursor/skills/brand-web-design/`](.cursor/skills/brand-web-design/SKILL.md) | Design rules every page must pass |
+| `.agents/skills/`, `.grok/skills/` | Marketing skills used by the marketing agents ([coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills), pinned in `skills-lock.json`) |
+| [`CHANGELOG.md`](CHANGELOG.md) | Snapshot history |
+
+Nothing in this repository is a secret. Do not add tokens, internal ids or hosted-bot configuration.
 
 ## Roster
-
-The table order matches the `bots` array in `team.json`.
 
 | Bot | Slug | File |
 | --- | --- | --- |
@@ -21,15 +68,9 @@ The table order matches the `bots` array in `team.json`.
 | Backend Developer | `backend-developer` | [bots/backend-developer.md](bots/backend-developer.md) |
 | Vector and logo designer | `vector-and-logo-designer` | [bots/vector-and-logo-designer.md](bots/vector-and-logo-designer.md) |
 | social media and marketing agent | `social-media-and-marketing-agent` | [bots/social-media-and-marketing-agent.md](bots/social-media-and-marketing-agent.md) |
+| Mazed customer support | `mazed-customer-support` | [bots/mazed-customer-support.md](bots/mazed-customer-support.md) |
 
-## Names that still say Marketing Strategist
-
-**Brand identity manager** was formerly called Marketing Strategist. Two descriptions still use the old name, and this snapshot keeps those sentences exact:
-
-- Head Bot still lists "Marketing Strategist" as a teammate, and still routes marketing plans, content, SEO, and campaigns to that name.
-- Vector and logo designer still says it takes information from the "marketing strategist".
-
-Both refer to the bot now named Brand identity manager (`brand-identity-manager`). Change those sentences only when the live bot descriptions change.
+The table order matches the `bots` array in `team.json`. The Vector and logo designer's role still names the "marketing strategist", which is the old name of the Brand identity manager. That sentence is kept exactly as it runs in Grok.
 
 ## How to update
 
