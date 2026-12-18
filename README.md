@@ -27,12 +27,12 @@ flowchart LR
 
 1. **Head Bot** asks how much creative freedom the team has: full, guided or strict. It then briefs every bot and reports back in one summary.
 2. **Brand identity manager** decides the brand first. Nothing else starts until it's done.
-3. **In parallel:** the Vector and logo designer draws the logo and art in code (no AI images), the Website Builder fills the site template, the Backend Developer sets up Stripe and Supabase on free tiers, and the **Mazed customer support** writes the voice agent's script.
+3. **In parallel:** the Vector and logo designer draws the logo and art in code (no AI images), the Website Builder fills the site template, the Backend Developer sets up Stripe and Supabase on free tiers, and the **Mazed customer support** bot gathers their facts for the voice agent.
 4. **Social media and marketing agent** turns the brand and its assets into a launch campaign.
 
 ## Mazed voice support
 
-The Mazed customer support starts the moment the brand identity exists, without waiting for the website. It collects what the other agents produce (brand voice, products, prices, shipping, checkout) and answers customer questions from those facts only, so the voice agent can't make up an ingredient or a refund policy. It handles orders, ingredients, allergens and returns.
+The Mazed customer support bot starts the moment the brand identity exists, without waiting for the website. It collects what the other agents produce (brand voice, products, prices, shipping, checkout) and answers customer questions from those facts only, so the voice agent can't make up an ingredient or a refund policy. It handles orders, ingredients, allergens and returns.
 
 Mazed doesn't take inbound calls yet, so the agent calls the customer instead. In the demo, the Mazed agent phones the presenter's number and answers questions in the new brand's voice.
 
