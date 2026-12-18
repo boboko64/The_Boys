@@ -4,7 +4,7 @@ Guided-freedom run for **Halcyon**, a canned sparkling drink. The Head Bot chose
 
 Creative freedom for this run was **guided**: the brand file proposes the big choices, and the later briefs tell the other bots to stay inside that proposal.
 
-Open the published pages first, then the brand file, then the can.
+**[Watch the demo video](https://youtu.be/2KkSutjkl98)**, then open the published pages, the brand file and the can.
 
 ![Published Halcyon homepage on a carbon ground](halcyon/brief/screenshots/halcyon-publish-desktop-hero.png)
 
