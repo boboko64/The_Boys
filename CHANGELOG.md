@@ -27,3 +27,4 @@ Updates:
 - `website-builder`: the role now starts from the template.
 - README: added the pitch, a team diagram and the Mazed voice support section.
 - Added `mazed-customer-support`, the Mazed customer support bot.
+- `site/index.html`: the hero can is now 3D (Three.js) and takes the Vector designer's label through `BRAND.label`. `website-builder` demo mode sets `label` too.

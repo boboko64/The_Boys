@@ -20,6 +20,7 @@ window.BRAND = {
   price: "",           // e.g. "€24 / 12 cans"
   checkoutUrl: "",     // Stripe payment link from the Backend Developer
   supportUrl: "",      // Mazed voice agent link; empty = support section says it calls you back
+  label: "",          // can label from the Vector and logo designer: an image path/URL ("label.png", "label.svg") or inline <svg>, 2:1 wide, wraps once around the 3D can with its centre facing front; empty = drawn from the name
   logo: ""             // from the Vector and logo designer: inline <svg>...</svg>, or a file path/URL like "logo.svg"; empty = wordmark
 };
 </script>
@@ -60,6 +61,9 @@ nav a:hover { text-decoration: underline; }
 .stage { position: relative; display: flex; justify-content: center; }
 .stage::before { content: ""; position: absolute; inset: 8% 4% 0; background: var(--accent); border-radius: 12px; }
 .stage svg { position: relative; width: min(280px, 70%); height: auto; }
+.stage canvas { position: relative; display: block; width: 100%; height: 480px; cursor: grab; touch-action: pan-y; }
+.stage canvas:active { cursor: grabbing; }
+.stage.is-3d svg { display: none; }
 
 .notice { background: var(--ink); color: var(--paper); }
 .notice .wrap { display: flex; gap: 48px; padding: 16px 24px; overflow: hidden; white-space: nowrap; }
@@ -237,6 +241,8 @@ footer .wrap { display: flex; justify-content: space-between; gap: 24px; flex-wr
     : `Leave your number at checkout and the ${name} voice agent calls you back about orders, ingredients, allergens and returns. It is an AI, and it says so.`);
 
   document.querySelector("[data-hero-can]").innerHTML = can(flavors[0].color, name, true);
+  // Read by the 3D can below; the SVG stays as the fallback when WebGL or the CDN is unavailable.
+  window.CAN = { name, batch, color: flavors[0].color, flavor: flavors[0].name, pal, logo: /^<svg[\s>]/i.test(logo) ? logo : "", label: (B.label || "").trim() };
   document.querySelector("[data-flavors]").innerHTML = flavors.map(f =>
     `<li>${can(f.color, f.name)}<div><h3>${esc(f.name)}</h3><p>${esc(f.note)}</p></div><span class="mono">330 ml</span></li>`).join("");
 
@@ -249,6 +255,88 @@ footer .wrap { display: flex; justify-content: space-between; gap: 24px; flex-wr
   const sup = document.querySelector("[data-support]");
   if (/^https:\/\//.test(B.supportUrl)) { sup.href = B.supportUrl; sup.hidden = false; }
 })();
+</script>
+<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/" } }</script>
+<script type="module">
+// Real 3D can (Three.js): metal body from a lathe profile, label painted from BRAND on a canvas. Drag to turn it.
+import * as THREE from "three";
+import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
+
+const C = window.CAN, stage = document.querySelector("[data-hero-can]");
+const lum = hex => { const n = parseInt(hex.slice(1), 16); return ((n >> 16 & 255) * 299 + (n >> 8 & 255) * 587 + (n & 255) * 114) / 255000; };
+
+async function labelTexture() {
+  if (C.label) { // the Vector designer's own label artwork
+    const img = new Image();
+    img.src = /^<svg[\s>]/i.test(C.label) ? "data:image/svg+xml;charset=utf-8," + encodeURIComponent(C.label) : C.label;
+    try {
+      await img.decode();
+      const c = document.createElement("canvas"); c.width = 2048; c.height = 1024;
+      c.getContext("2d").drawImage(img, 0, 0, 2048, 1024);
+      const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t;
+    } catch (e) { console.warn("label image failed to load, drawing one from the name", e); }
+  }
+  await document.fonts.ready;
+  const c = document.createElement("canvas"); c.width = 2048; c.height = 1024;
+  const g = c.getContext("2d"), P = C.pal;
+  g.fillStyle = P.paper; g.fillRect(0, 0, 2048, 1024);
+  g.fillStyle = C.color; g.fillRect(0, 260, 2048, 500);
+  g.fillStyle = P.ink; g.fillRect(0, 252, 2048, 10); g.fillRect(0, 758, 2048, 10);
+  const txt = /^#[0-9a-f]{6}$/i.test(C.color) && lum(C.color) < 0.45 ? P.paper : P.ink;
+  // Name on the front, small print on the back.
+  for (const x of [1024]) {
+    g.fillStyle = txt; g.textAlign = "center"; g.textBaseline = "middle";
+    let size = 260; g.font = `800 ${size}px Unbounded, "Arial Black", sans-serif`;
+    while (g.measureText(C.name.toUpperCase()).width > 680 && size > 60) g.font = `800 ${size -= 10}px Unbounded, "Arial Black", sans-serif`;
+    g.fillText(C.name.toUpperCase(), x, 510);
+    g.fillStyle = P.ink; g.font = '500 44px "IBM Plex Mono", monospace';
+    g.fillText("330 ML · 0 G SUGAR", x, 150);
+    g.font = '500 36px "IBM Plex Mono", monospace';
+    ["APPROVED FOR", "PUBLIC", "CONSUMPTION", "DO NOT SHAKE"].forEach((l, i) => g.fillText(l, 0, 420 + i * 56) || g.fillText(l, 2048, 420 + i * 56));
+    g.font = '500 44px "IBM Plex Mono", monospace';
+    g.fillText(`BATCH ${C.batch} · ${C.flavor.toUpperCase()}`, x, 880);
+  }
+  if (C.logo) {
+    const img = new Image();
+    img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(C.logo);
+    try { await img.decode(); for (const x of [-90, 934, 1958]) g.drawImage(img, x, 40, 180, 180); /* 0 and 2048 are the same seam */ } catch (e) {}
+  }
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t;
+}
+
+try {
+  const canvas = document.createElement("canvas");
+  canvas.setAttribute("role", "img"); canvas.setAttribute("aria-label", `${C.name} can, drag to turn`);
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  const scene = new THREE.Scene(), pmrem = new THREE.PMREMGenerator(renderer);
+  scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+  const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 100); camera.position.set(0, 0.3, 11);
+  const key = new THREE.DirectionalLight(0xffffff, 1.2); key.position.set(3, 4, 5); scene.add(key);
+
+  const can = new THREE.Group(); scene.add(can);
+  const metal = new THREE.MeshStandardMaterial({ color: 0xd9dadc, metalness: 1, roughness: 0.28 });
+  // Profile of a 330 ml can (radius, height): domed base, straight wall, shoulder, neck, rim.
+  const prof = [[0, .12], [.55, .02], [.9, 0], [.97, .06], [1, .2], [1, 3.3], [.93, 3.55], [.86, 3.66], [.88, 3.72], [.84, 3.74], [.8, 3.66], [0, 3.66]]
+    .map(([x, y]) => new THREE.Vector2(x, y - 1.87));
+  can.add(new THREE.Mesh(new THREE.LatheGeometry(prof, 96), metal));
+  const label = new THREE.Mesh(new THREE.CylinderGeometry(1.004, 1.004, 3.04, 128, 1, true),
+    new THREE.MeshStandardMaterial({ map: await labelTexture(), metalness: 0.35, roughness: 0.32 }));
+  label.position.y = -0.12; can.add(label);
+  const tab = new THREE.Mesh(new THREE.BoxGeometry(.32, .02, .62), metal); tab.position.set(0, 1.8, .18); can.add(tab);
+  can.rotation.set(0.08, 3.05, -0.06);
+
+  stage.prepend(canvas); stage.classList.add("is-3d");
+  const size = () => { const w = canvas.clientWidth, h = canvas.clientHeight;
+    renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); };
+  new ResizeObserver(size).observe(canvas); size();
+
+  let drag = null, spin = matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 0.004;
+  canvas.addEventListener("pointerdown", e => { drag = e.clientX; canvas.setPointerCapture(e.pointerId); });
+  canvas.addEventListener("pointermove", e => { if (drag !== null) { can.rotation.y += (e.clientX - drag) * 0.01; drag = e.clientX; } });
+  canvas.addEventListener("pointerup", () => { drag = null; });
+  renderer.setAnimationLoop(() => { if (drag === null) can.rotation.y += spin; renderer.render(scene, camera); });
+} catch (e) { console.warn("3D can unavailable, showing the SVG can", e); }
 </script>
 </body>
 </html>
