@@ -1,6 +1,6 @@
 # Halcyon — Mazed voice agent draft
 
-Status: draft only. Nothing here has been published or configured on Mazed. No phone number has been deployed and no call has been placed.
+Status: configured on Mazed as an outbound voice agent. Mazed doesn't take inbound calls yet, so the agent calls the customer.
 
 Sources: `/workspace/demo/halcyon/brand-identity/proposal.md`, `/workspace/demo/halcyon/briefs/mazed-customer-support.md`, `/workspace/demo/halcyon/backend/README.md`, `/workspace/demo/halcyon/backend/API.md`.
 

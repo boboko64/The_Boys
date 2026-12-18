@@ -8,7 +8,7 @@ Creative freedom: guided. The brand proposal is approved by the user. Stay withi
 Approved brand identity: /workspace/demo/halcyon/brand-identity/proposal.md
 Finished assets: /workspace/demo/halcyon/assets/ (list in assets/README.md)
 Published site files: /workspace/demo/halcyon/site-publish/
-Live site: https://halcyon-b4bc.apps.grok.bot (private, visitors sign in)
+Live site: https://halcyon-b4bc.apps.grok.bot (public)
 
 Make:
 - a launch campaign with 5 posts
