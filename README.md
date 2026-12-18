@@ -13,7 +13,8 @@ flowchart LR
     B -->|colours, voice, audience, pricing| V[Vector and logo designer]
     B --> W[Website Builder]
     B --> D[Backend Developer]
-    B --> M[Mazed support bot]
+    B --> M[Mazed customer support]
+    W & D & S -->|facts| M
     V <-->|asset sizes and formats| W
     D -->|checkout link| W
     V -->|assets| S[Social media and marketing agent]
@@ -26,12 +27,12 @@ flowchart LR
 
 1. **Head Bot** asks how much creative freedom the team has: full, guided or strict. It then briefs every bot and reports back in one summary.
 2. **Brand identity manager** decides the brand first. Nothing else starts until it's done.
-3. **In parallel:** the Vector and logo designer draws the logo and art in code (no AI images), the Website Builder fills the site template, the Backend Developer sets up Stripe and Supabase on free tiers, and the **Mazed support bot** writes the voice agent's script.
+3. **In parallel:** the Vector and logo designer draws the logo and art in code (no AI images), the Website Builder fills the site template, the Backend Developer sets up Stripe and Supabase on free tiers, and the **Mazed customer support** writes the voice agent's script.
 4. **Social media and marketing agent** turns the brand and its assets into a launch campaign.
 
 ## Mazed voice support
 
-The Mazed support bot starts the moment the brand identity exists, without waiting for the website. It takes the brand voice, products, prices and FAQ from the other bots and writes the script for a Mazed voice agent. That agent handles orders, ingredients, allergens and returns.
+The Mazed customer support starts the moment the brand identity exists, without waiting for the website. It collects what the other agents produce (brand voice, products, prices, shipping, checkout) and answers customer questions from those facts only, so the voice agent can't make up an ingredient or a refund policy. It handles orders, ingredients, allergens and returns.
 
 Mazed doesn't take inbound calls yet, so the agent calls the customer instead. In the demo, the Mazed agent phones the presenter's number and answers questions in the new brand's voice.
 
@@ -67,6 +68,7 @@ Nothing in this repository is a secret. Do not add tokens, internal ids or hoste
 | Backend Developer | `backend-developer` | [bots/backend-developer.md](bots/backend-developer.md) |
 | Vector and logo designer | `vector-and-logo-designer` | [bots/vector-and-logo-designer.md](bots/vector-and-logo-designer.md) |
 | social media and marketing agent | `social-media-and-marketing-agent` | [bots/social-media-and-marketing-agent.md](bots/social-media-and-marketing-agent.md) |
+| Mazed customer support | `mazed-customer-support` | [bots/mazed-customer-support.md](bots/mazed-customer-support.md) |
 
 The table order matches the `bots` array in `team.json`. The Vector and logo designer's role still names the "marketing strategist", which is the old name of the Brand identity manager. That sentence is kept exactly as it runs in Grok.
 

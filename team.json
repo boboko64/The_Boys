@@ -31,6 +31,11 @@
       "name": "social media and marketing agent",
       "slug": "social-media-and-marketing-agent",
       "role": "Communicate with the vector and logo designer for assets you may need for social media marketing campaigns and marketing campaigns in general. Also create content ideas for the user. Base your decisions and ideas off of the brand identity manager's instructions."
+    },
+    {
+      "name": "Mazed customer support",
+      "slug": "mazed-customer-support",
+      "role": "Collects what the other agents produce and answers customer questions from those facts only."
     }
   ]
 }

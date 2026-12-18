@@ -26,3 +26,4 @@ Updates:
 - Added `site/index.html`, a one-file site template the Website Builder fills from a `BRAND` block, or from `?name=` alone.
 - `website-builder`: the role now starts from the template.
 - README: added the pitch, a team diagram and the Mazed voice support section.
+- Added `mazed-customer-support`, the Mazed customer support bot.
