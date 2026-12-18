@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sparkling water</title>
+<meta name="description" content="Canned sparkling drink.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;800&family=Instrument+Sans:wght@400;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script>
+/* ===== BRAND: the only block the Website Builder edits. =====
+   Fast demo: open index.html?name=Your%20Brand and everything else is derived from the name.
+   Full run: paste the Brand identity manager's output into these fields. Empty fields fall back to defaults. */
+window.BRAND = {
+  name: "",            // e.g. "Static"; ?name= in the URL wins
+  tagline: "",         // one line, under 60 characters
+  palette: "",         // "acid", "rust", "ice" or "smoke"; empty = picked from the name
+  flavors: [],         // [{ name: "Yuzu", note: "sharp, bright, 0 g sugar", color: "#d8e04a" }], up to 3
+  price: "",           // e.g. "€24 / 12 cans"
+  checkoutUrl: "",     // Stripe payment link from the Backend Developer
+  supportUrl: "",      // Mazed voice agent link; empty = support section says it calls you back
+  logoSvg: ""          // optional inline SVG from the Vector and logo designer; empty = wordmark
+};
+</script>
+<style>
+:root {
+  --paper: #f1efe8; --ink: #1d1f1c; --accent: #d8e04a; --muted: #5d615a; --line: #d6d3c8;
+  --font-head: "Unbounded", "Arial Black", sans-serif;
+  --font-body: "Instrument Sans", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "IBM Plex Mono", "Courier New", monospace;
+}
+* { box-sizing: border-box; margin: 0; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; }
+body { background: var(--paper); color: var(--ink); font: 400 18px/1.6 var(--font-body); }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+.wrap { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+.mono { font: 500 14px/1.5 var(--font-mono); letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
+
+header { border-bottom: 1px solid var(--line); }
+header .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+.logo { font: 800 18px/1 var(--font-head); text-decoration: none; letter-spacing: -.01em; display: flex; align-items: center; gap: 8px; }
+.logo svg { height: 28px; width: auto; }
+nav a { font: 500 14px/1 var(--font-mono); text-transform: uppercase; text-decoration: none; margin-left: 24px; }
+nav a:hover { text-decoration: underline; }
+
+.btn { display: inline-block; font: 600 16px/1 var(--font-body); padding: 16px 24px; border-radius: 999px;
+  background: var(--ink); color: var(--paper); text-decoration: none; border: 0; cursor: pointer;
+  transition: transform 150ms ease, opacity 150ms ease; }
+.btn:hover { transform: translateY(-2px); }
+.btn.accent { background: var(--accent); color: var(--ink); }
+.btn[aria-disabled="true"] { opacity: .55; cursor: default; transform: none; }
+
+.hero { display: grid; grid-template-columns: 3fr 2fr; gap: 48px; align-items: center; padding: 64px 0 96px; }
+.hero h1 { font: 800 clamp(48px, 9vw, 120px)/0.95 var(--font-head); letter-spacing: -.03em; overflow-wrap: anywhere; }
+.hero .tag { font-size: 24px; line-height: 1.35; max-width: 30ch; margin: 24px 0 32px; }
+.hero .row { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+.stage { position: relative; display: flex; justify-content: center; }
+.stage::before { content: ""; position: absolute; inset: 8% 4% 0; background: var(--accent); border-radius: 12px; }
+.stage svg { position: relative; width: min(280px, 70%); height: auto; }
+
+.notice { background: var(--ink); color: var(--paper); }
+.notice .wrap { display: flex; gap: 48px; padding: 16px 24px; overflow: hidden; white-space: nowrap; }
+.notice span { font: 500 14px/1.5 var(--font-mono); text-transform: uppercase; letter-spacing: .06em; }
+
+section { padding: 96px 0; }
+h2 { font: 800 clamp(30px, 4.5vw, 48px)/1.1 var(--font-head); letter-spacing: -.02em; max-width: 18ch; }
+
+.range { display: grid; grid-template-columns: 2fr 3fr; gap: 64px; }
+.range ol { list-style: none; padding: 0; border-top: 1px solid var(--line); }
+.range li { display: grid; grid-template-columns: 72px 1fr auto; gap: 24px; align-items: center; padding: 24px 0; border-bottom: 1px solid var(--line); }
+.range li svg { width: 72px; height: auto; }
+.range h3 { font: 500 24px/1.2 var(--font-head); }
+.range p { color: var(--muted); margin-top: 4px; }
+
+.manifesto { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; border-top: 1px solid var(--line); }
+.manifesto blockquote { font: 500 clamp(24px, 3vw, 36px)/1.25 var(--font-head); letter-spacing: -.01em; }
+.facts { display: grid; grid-template-columns: 1fr 1fr; gap: 32px 24px; align-content: start; }
+.facts b { display: block; font: 800 48px/1 var(--font-head); }
+
+.buy { background: var(--ink); color: var(--paper); border-radius: 12px; padding: 64px 48px; display: grid; grid-template-columns: 3fr 2fr; gap: 48px; align-items: end; }
+.buy .mono { color: var(--line); }
+.buy .price { font: 800 clamp(36px, 5vw, 60px)/1 var(--font-head); margin: 16px 0; }
+.support { margin-top: 48px; display: grid; grid-template-columns: 2fr 3fr; gap: 48px; align-items: start; }
+.support p { max-width: 52ch; }
+
+footer { border-top: 1px solid var(--line); padding: 32px 0 48px; }
+footer .wrap { display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+
+@media (max-width: 800px) {
+  .hero, .range, .manifesto, .buy, .support { grid-template-columns: 1fr; gap: 32px; }
+  .hero { padding: 32px 0 64px; }
+  .stage { order: -1; }
+  nav a:not(:last-child) { display: none; }
+  section { padding: 64px 0; }
+  .buy { padding: 48px 24px; }
+}
+@media (prefers-reduced-motion: reduce) { .btn { transition: none; } }
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="logo" href="#top" data-logo></a>
+  <nav aria-label="Main"><a href="#range">Range</a><a href="#about">Why</a><a href="#buy">Buy</a></nav>
+</div></header>
+
+<main id="top">
+  <div class="wrap hero">
+    <div>
+      <p class="mono" data-batch></p>
+      <h1 data-name></h1>
+      <p class="tag" data-tagline></p>
+      <div class="row">
+        <a class="btn" href="#buy" data-buy-label>Buy a case</a>
+        <span class="mono" data-price-line></span>
+      </div>
+    </div>
+    <div class="stage" data-hero-can></div>
+  </div>
+
+  <div class="notice" aria-hidden="true"><div class="wrap" data-ticker></div></div>
+
+  <section id="range"><div class="wrap range">
+    <div>
+      <p class="mono">The range</p>
+      <h2>Three flavors. Nothing to decide.</h2>
+    </div>
+    <ol data-flavors></ol>
+  </div></section>
+
+  <section id="about"><div class="wrap manifesto">
+    <blockquote data-manifesto></blockquote>
+    <div class="facts">
+      <div><b>0 g</b><span class="mono">Sugar</span></div>
+      <div><b>330 ml</b><span class="mono">Per can</span></div>
+      <div><b>100%</b><span class="mono">Recyclable aluminium</span></div>
+      <div><b>3</b><span class="mono">Flavors, no more</span></div>
+    </div>
+  </div></section>
+
+  <section id="buy"><div class="wrap">
+    <div class="buy">
+      <div>
+        <p class="mono">Mixed case, shipped in 2 days</p>
+        <p class="price" data-price></p>
+        <p data-buy-copy></p>
+      </div>
+      <div><a class="btn accent" data-checkout>Buy a case</a></div>
+    </div>
+    <div class="support">
+      <h2>Questions? It calls you.</h2>
+      <div>
+        <p data-support-copy></p>
+        <p style="margin-top:24px"><a class="btn" data-support hidden>Talk to support</a></p>
+      </div>
+    </div>
+  </div></section>
+</main>
+
+<footer><div class="wrap">
+  <span class="mono" data-copyright></span>
+  <span class="mono">Built by a team of agents and one human</span>
+</div></footer>
+
+<script>
+(function () {
+  const B = window.BRAND;
+  const q = new URLSearchParams(location.search);
+  const name = (q.get("name") || B.name || "Static").trim().slice(0, 40);
+
+  // Same name always gives the same palette and batch number.
+  let h = 0; for (const c of name) h = (h * 31 + c.charCodeAt(0)) >>> 0;
+  const PALETTES = {
+    acid:  { paper: "#f1efe8", ink: "#1d1f1c", accent: "#d8e04a", muted: "#5d615a", line: "#d6d3c8" },
+    rust:  { paper: "#f3ece4", ink: "#231a17", accent: "#e2552d", muted: "#6a5a52", line: "#dccfc3" },
+    ice:   { paper: "#edf1f2", ink: "#14212a", accent: "#7fd3e6", muted: "#56656c", line: "#cfd8db" },
+    smoke: { paper: "#ecebe7", ink: "#191919", accent: "#ff8fb1", muted: "#5f5e5a", line: "#d3d1cb" }
+  };
+  const keys = Object.keys(PALETTES);
+  const pal = PALETTES[q.get("palette") || B.palette] || PALETTES[keys[h % keys.length]];
+  for (const k in pal) document.documentElement.style.setProperty("--" + k, pal[k]);
+
+  const flavors = (B.flavors && B.flavors.length ? B.flavors : [
+    { name: "Original", note: "Cold, sharp, unflavored. The control group.", color: pal.paper },
+    { name: "Yuzu", note: "Bright citrus, no sugar, no apology.", color: "#e9d24a" },
+    { name: "Black cherry", note: "Dark fruit for after hours.", color: "#7a2537" }
+  ]).slice(0, 3);
+  const tagline = B.tagline || "Sparkling water for people who read the terms and conditions.";
+  const price = B.price || "€24 / 12 cans";
+  const batch = String(h % 9000 + 1000);
+
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const set = (sel, text) => document.querySelectorAll(sel).forEach(el => { el.textContent = text; });
+
+  // Code-drawn can: geometry only, no image files. Label colour = flavor colour.
+  // Dark label colours get paper text, light ones get ink text.
+  const lum = hex => { const n = parseInt(String(hex).slice(1), 16); return ((n >> 16 & 255) * 299 + (n >> 8 & 255) * 587 + (n & 255) * 114) / 255000; };
+  function can(color, label, big) {
+    const txt = /^#[0-9a-f]{6}$/i.test(color) && lum(color) < 0.45 ? pal.paper : pal.ink;
+    const id = "c" + Math.random().toString(36).slice(2, 8);
+    return `<svg viewBox="0 0 120 220" role="img" aria-label="${esc(label)} can">
+      <defs><clipPath id="${id}"><rect x="10" y="22" width="100" height="176" rx="14"/></clipPath></defs>
+      <rect x="10" y="22" width="100" height="176" rx="14" fill="${pal.paper}" stroke="${pal.ink}" stroke-width="3"/>
+      <g clip-path="url(#${id})">
+        <rect x="10" y="62" width="100" height="96" fill="${esc(color)}"/>
+        <rect x="22" y="22" width="8" height="176" fill="${pal.paper}" opacity=".45"/>
+        <line x1="10" y1="62" x2="110" y2="62" stroke="${pal.ink}" stroke-width="3"/>
+        <line x1="10" y1="158" x2="110" y2="158" stroke="${pal.ink}" stroke-width="3"/>
+      </g>
+      <path d="M22 22 Q60 6 98 22" fill="${pal.paper}" stroke="${pal.ink}" stroke-width="3"/>
+      <rect x="48" y="12" width="24" height="6" rx="3" fill="${pal.ink}"/>
+      <path d="M22 198 Q60 212 98 198" fill="none" stroke="${pal.ink}" stroke-width="3"/>
+      <text x="60" y="${big ? 116 : 114}" text-anchor="middle" font-family="Unbounded, Arial Black, sans-serif" font-weight="800"
+        font-size="${Math.min(20, 130 / Math.max(label.length, 1))}"${label.length > 7 ? ' textLength="84" lengthAdjust="spacingAndGlyphs"' : ""} fill="${txt}">${esc(label.toUpperCase())}</text>
+      <text x="60" y="186" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8" fill="${pal.ink}">BATCH ${batch}</text>
+      <text x="60" y="44" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8" fill="${pal.ink}">330 ML · 0 G SUGAR</text>
+    </svg>`;
+  }
+
+  document.title = `${name}: ${tagline}`;
+  document.querySelector('meta[name="description"]').content = tagline;
+  document.querySelector("[data-logo]").innerHTML = B.logoSvg || esc(name);
+  set("[data-name]", name);
+  set("[data-tagline]", tagline);
+  set("[data-batch]", `Batch ${batch} · approved for public consumption`);
+  set("[data-price]", price);
+  set("[data-price-line]", price);
+  set("[data-copyright]", `© ${new Date().getFullYear()} ${name}`);
+  set("[data-manifesto]", `"${name} was designed to be the last decision you make today. It is cold, it is carbonated, and it does not want to be your friend."`);
+  set("[data-buy-copy]", `One of each flavor, four times over. Cancel the subscription whenever you like. ${name} will not take it personally.`);
+  set("[data-support-copy]", B.supportUrl
+    ? `The ${name} support agent answers questions about orders, ingredients, allergens and returns by voice, day or night.`
+    : `Leave your number at checkout and the ${name} voice agent calls you back about orders, ingredients, allergens and returns. It is an AI, and it says so.`);
+
+  document.querySelector("[data-hero-can]").innerHTML = can(flavors[0].color, name, true);
+  document.querySelector("[data-flavors]").innerHTML = flavors.map(f =>
+    `<li>${can(f.color, f.name)}<div><h3>${esc(f.name)}</h3><p>${esc(f.note)}</p></div><span class="mono">330 ml</span></li>`).join("");
+
+  const ticks = ["Hydration compliance: mandatory", "Do not shake", `${name} is watching your sugar intake`, "Batch " + batch + " cleared", "Serve below 4°C"];
+  document.querySelector("[data-ticker]").innerHTML = ticks.concat(ticks).map(t => `<span>${esc(t)}</span>`).join("");
+
+  const pay = document.querySelector("[data-checkout]");
+  if (/^https:\/\//.test(B.checkoutUrl)) pay.href = B.checkoutUrl;
+  else { pay.setAttribute("aria-disabled", "true"); pay.textContent = "Checkout opens at launch"; }
+  const sup = document.querySelector("[data-support]");
+  if (/^https:\/\//.test(B.supportUrl)) { sup.href = B.supportUrl; sup.hidden = false; }
+})();
+</script>
+</body>
+</html>
