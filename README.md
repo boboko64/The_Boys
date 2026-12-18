@@ -40,8 +40,8 @@ Mazed doesn't take inbound calls yet, so the agent calls the customer instead. I
 
 [`site/index.html`](site/index.html) is one self-contained file: HTML, CSS and code-drawn SVG cans, with no build step and no image files. This is what makes the live demo fast. The Website Builder doesn't design from scratch. It fills one `BRAND` block, and everything else follows from it.
 
-- **Fastest:** open `site/index.html?name=Static`. The palette, can art, batch number and copy are all derived from the name.
-- **Full run:** the Website Builder pastes the Brand identity manager's output into the `BRAND` block at the top of the file: `name`, `tagline`, `palette`, up to 3 `flavors` with colours, `price`, `checkoutUrl` (the Stripe payment link from the Backend Developer), `supportUrl` (Mazed) and `logoSvg` (from the Vector designer).
+- **Demo mode (a few minutes instead of 30):** tell the Head Bot "demo mode". The Website Builder skips design and only sets `name` and `logo` in the template. The palette, can art, batch number and copy are derived from the name. To preview without any bot, open `site/index.html?name=Static`.
+- **Full run:** the Website Builder pastes the Brand identity manager's output into the `BRAND` block at the top of the file: `name`, `tagline`, `palette`, up to 3 `flavors` with colours, `price`, `checkoutUrl` (the Stripe payment link from the Backend Developer), `supportUrl` (Mazed) and `logo` (the Vector designer's SVG).
 
 The design follows [`brand-web-design`](.cursor/skills/brand-web-design/SKILL.md): a 60-30-10 colour split, a strict type scale, left-aligned 60/40 layouts, no purple gradients, no glassmorphism, no emoji icons and no "Get started" buttons. It scores 1 ("clean") on that skill's vibe-coding lint and works at 375 px wide.
 

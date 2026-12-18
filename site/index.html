@@ -20,7 +20,7 @@ window.BRAND = {
   price: "",           // e.g. "€24 / 12 cans"
   checkoutUrl: "",     // Stripe payment link from the Backend Developer
   supportUrl: "",      // Mazed voice agent link; empty = support section says it calls you back
-  logoSvg: ""          // optional inline SVG from the Vector and logo designer; empty = wordmark
+  logo: ""             // from the Vector and logo designer: inline <svg>...</svg>, or a file path/URL like "logo.svg"; empty = wordmark
 };
 </script>
 <style>
@@ -42,7 +42,7 @@ a { color: inherit; }
 header { border-bottom: 1px solid var(--line); }
 header .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
 .logo { font: 800 18px/1 var(--font-head); text-decoration: none; letter-spacing: -.01em; display: flex; align-items: center; gap: 8px; }
-.logo svg { height: 28px; width: auto; }
+.logo svg, .logo img { height: 28px; width: auto; }
 nav a { font: 500 14px/1 var(--font-mono); text-transform: uppercase; text-decoration: none; margin-left: 24px; }
 nav a:hover { text-decoration: underline; }
 
@@ -221,7 +221,9 @@ footer .wrap { display: flex; justify-content: space-between; gap: 24px; flex-wr
 
   document.title = `${name}: ${tagline}`;
   document.querySelector('meta[name="description"]').content = tagline;
-  document.querySelector("[data-logo]").innerHTML = B.logoSvg || esc(name);
+  const logo = (B.logo || "").trim();
+  document.querySelector("[data-logo]").innerHTML = /^<svg[\s>]/i.test(logo) ? logo
+    : logo ? `<img src="${esc(logo)}" alt="${esc(name)} logo">` : esc(name);
   set("[data-name]", name);
   set("[data-tagline]", tagline);
   set("[data-batch]", `Batch ${batch} · approved for public consumption`);
