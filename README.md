@@ -49,7 +49,7 @@ There are two, and demo mode picks one from the product:
 | Template | For | Hero |
 | --- | --- | --- |
 | [`site/index.html`](site/index.html) | Canned or bottled drinks | A 3D can you can drag to turn, wrapped in the brand's label |
-| [`site/brand.html`](site/brand.html) | Any other product or service | The brand's initial drawn in dots that scatter away from the pointer and spring back |
+| [`site/brand.html`](site/brand.html) | Any other product or service | Full screen: the brand name as a giant dot matrix that flies into place on load and scatters under the pointer |
 
 Preview either one without a bot: `site/index.html?name=Static` or `site/brand.html?name=Travely&kind=travel%20planner`.
 
