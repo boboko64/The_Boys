@@ -1,7 +1,12 @@
 (function () {
   "use strict";
 
-  var DEMO_NOTE = "This checkout is a local demo. Stripe is not connected, and no payment is taken.";
+  var STRIPE_NOTE = "Checkout uses Stripe test mode. No live payment is taken.";
+  var STRIPE_LINKS = {
+    single: "https://buy.stripe.com/test_9B69AM7Je6B07FK82NbMQ02",
+    "four-pack": "https://buy.stripe.com/test_00w14g2oU3oO2lqerbbMQ00",
+    "twelve-pack": "https://buy.stripe.com/test_14A3cofbGe3sf8c4QBbMQ01"
+  };
   var LOCAL_ONLY = "Ordering and signup are only available in the local demo for now.";
   var FALLBACK_PRICES = "Prices shown are the proposed suggested retail.";
   var NOT_CONFIRMED = "The order status could not be confirmed, so this page is not treating the return link as a completed checkout.";
@@ -326,26 +331,6 @@ var healthReady = new Promise(function (resolve) { markHealthReady = resolve; })
     el.textContent = state.total + " of 12 cans.";
   }
 
-  function itemFromForm(form) {
-    var packId = form.getAttribute("data-pack-form");
-    if (packId === "twelve-pack") {
-      var mixInput = form.querySelector('input[value="mix"]');
-      if (mixInput && mixInput.checked) {
-        var state = mixState(form);
-        if (state.entries.length < 2 || state.total !== 12) {
-          return { error: "A mix needs at least two flavours, and the cans must add up to 12. Nothing was ordered." };
-        }
-        var over = state.entries.some(function (entry) { return entry.cans > 12; });
-        if (over) return { error: "Each flavour in a mix is 1 to 12 cans. Nothing was ordered." };
-        return { item: { packId: packId, mix: state.entries } };
-      }
-    }
-    var select = form.querySelector('[name="flavourId"]');
-    var flavourId = select ? select.value : "";
-    if (!flavourId) return { error: "Choose a flavour. Nothing was ordered." };
-    return { item: { packId: packId, flavourId: flavourId } };
-  }
-
   function setStatus(form, message) {
     var status = form.querySelector(".form-status");
     if (status) status.textContent = message || "";
@@ -373,57 +358,52 @@ var healthReady = new Promise(function (resolve) { markHealthReady = resolve; })
     }
   }
 
+  function flavourReference(form) {
+    var packId = form.getAttribute("data-pack-form");
+    if (packId === "twelve-pack") {
+      var mixInput = form.querySelector('input[value="mix"]');
+      if (mixInput && mixInput.checked) {
+        var state = mixState(form);
+        if (state.entries.length >= 2 && state.total === 12) {
+          var ref = "mix_" + state.entries.map(function (entry) {
+            return entry.flavourId + "-" + entry.cans;
+          }).join("_");
+          if (/^[A-Za-z0-9_-]{1,200}$/.test(ref)) return ref;
+        }
+        return "mix";
+      }
+    }
+    var select = form.querySelector('[name="flavourId"]');
+    var flavourId = select ? select.value : "";
+    if (/^[A-Za-z0-9_-]{1,200}$/.test(flavourId)) return flavourId;
+    return "";
+  }
+
+  function stripeCheckoutUrl(packId, form) {
+    var raw = STRIPE_LINKS[packId];
+    if (typeof raw !== "string" || !raw) return "";
+    var url;
+    try {
+      url = new URL(raw);
+    } catch (error) {
+      return "";
+    }
+    if (url.protocol !== "https:" || url.hostname !== "buy.stripe.com") return "";
+    var ref = flavourReference(form);
+    if (ref) url.searchParams.set("client_reference_id", ref);
+    return url.href;
+  }
+
   function submitPack(form) {
     var button = form.querySelector("button[type='submit']");
     setStatus(form, "");
-    if (!baseUrl()) {
-      var packs = document.getElementById("where-to-buy");
-      if (packs) packs.scrollIntoView({ behavior: prefersReduced() ? "auto" : "smooth", block: "start" });
-      setStatus(form, "Ordering is not connected on this page. Nothing was ordered.");
+    var destination = stripeCheckoutUrl(form.getAttribute("data-pack-form"), form);
+    if (!destination) {
+      setStatus(form, "Checkout did not return a page to open. Nothing was ordered.");
       return;
     }
-    if (localApiBlocked()) {
-      setStatus(form, LOCAL_ONLY + " Nothing was ordered.");
-      return;
-    }
-    var built = itemFromForm(form);
-    if (built.error) {
-      setStatus(form, built.error);
-      return;
-    }
-    var payload = {
-      items: [built.item],
-      successUrl: returnUrl("success"),
-      cancelUrl: returnUrl("cancelled")
-    };
     if (button) button.disabled = true;
-    form.setAttribute("aria-busy", "true");
-    var redirected = false;
-    request(endpoint("checkoutPath", "/api/checkout"), {
-      method: "POST",
-      body: JSON.stringify(payload)
-    }).then(function (res) {
-      if (res.network) {
-        setStatus(form, unreachableCopy() + " Nothing was ordered.");
-        return;
-      }
-      if (!res.ok || !res.data) {
-        setStatus(form, errorMessage(res.data, "The order could not be placed. Nothing was ordered."));
-        return;
-      }
-      var destination = safeHttpUrl(res.data.checkoutUrl);
-      if (!destination) {
-        setStatus(form, "Checkout did not return a page to open. Nothing was ordered.");
-        return;
-      }
-      if (res.data.mode) payments.mode = res.data.mode;
-      redirected = true;
-      window.location.assign(destination);
-    }).finally(function () {
-      if (redirected) return;
-      form.removeAttribute("aria-busy");
-      if (button) button.disabled = false;
-    });
+    window.location.assign(destination);
   }
 
   function bindNewsletter() {
@@ -580,13 +560,8 @@ var healthReady = new Promise(function (resolve) { markHealthReady = resolve; })
     var note = document.getElementById("commerce-note");
     document.querySelectorAll("[data-pack-form]").forEach(bindPackForm);
     bindNewsletter();
-    if (!baseUrl()) {
-      setNote(note, "Ordering is not connected on this page. " + FALLBACK_PRICES);
-      markHealthReady();
-      return;
-    }
-    if (localApiBlocked()) {
-      setNote(note, FALLBACK_PRICES + " " + LOCAL_ONLY);
+    setNote(note, STRIPE_NOTE);
+    if (!baseUrl() || localApiBlocked()) {
       markHealthReady();
       return;
     }
@@ -596,28 +571,9 @@ var healthReady = new Promise(function (resolve) { markHealthReady = resolve; })
     ]).then(function (results) {
       var health = results[0];
       var catalogue = results[1];
-      var healthOk = health && health.ok && health.data && health.data.payments;
-      if (healthOk) payments = health.data.payments;
-      var catalogueOk = catalogue && catalogue.ok && applyCatalogue(catalogue.data);
-      var offline = (!health || health.network) && (!catalogue || catalogue.network);
-      if (offline || localApiBlocked()) {
-        setNote(note, FALLBACK_PRICES + " " + LOCAL_ONLY);
-        return;
-      }
-      if (!catalogueOk) {
-        var extra = healthOk && demoFromHealth() ? " " + DEMO_NOTE : "";
-        setNote(note, "The catalogue could not be reached. " + FALLBACK_PRICES + extra);
-        return;
-      }
-      if (!healthOk || demoFromHealth()) {
-        setNote(note, DEMO_NOTE);
-        return;
-      }
-      if (payments.mode === "stripe-test") {
-        setNote(note, "Checkout uses Stripe test mode. No live payment is taken.");
-        return;
-      }
-      setNote(note, "");
+      if (health && health.ok && health.data && health.data.payments) payments = health.data.payments;
+      if (catalogue && catalogue.ok) applyCatalogue(catalogue.data);
+      setNote(note, STRIPE_NOTE);
     }).finally(markHealthReady);
   }
 

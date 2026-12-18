@@ -62,8 +62,8 @@ Order status is `checkoutPath` plus `/{orderId}`.
 - `POST /api/newsletter` sends `{ "email": "..." }`.
 - A return to `?checkout=success&order_id=...` or `cancelled` loads `GET /api/checkout/{orderId}` and shows that status. The return link alone is not treated as a completed order.
 - Requests do not use cookies.
-- If `payments.mode` is `local-test`, or `payments.stripeConnected` is false, the buy action and the confirmation say it is a local demo checkout and that no payment is taken.
-- An empty `baseUrl` only shows the packs. It does not report an order or a signup.
-- A page on HTTPS cannot call `http://localhost:8788`. The catalogue falls back to the proposed prices. Ordering and signup say they are only available in the local demo.
+- Pack buttons open Stripe test payment links and do not call this API. The note on the page says checkout uses Stripe test mode and that no live payment is taken.
+- Newsletter signup still calls this API. An empty `baseUrl` does not report a signup.
+- A page on HTTPS cannot call `http://localhost:8788`. The catalogue falls back to the proposed prices. Signup says it is only available in the local demo.
 
 Set `baseUrl` to a public HTTPS API, and allow this site's origin on that API, before a deployed page can take a demo order.

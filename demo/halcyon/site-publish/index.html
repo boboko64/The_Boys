@@ -129,9 +129,9 @@
         <h2 id="buy-heading">Where to buy</h2>
         <p class="section-intro">Three packs. The 4-pack is the easy yes. The 12-pack is the sensible corporate order.</p>
         <noscript>
-          <p class="notice">Prices shown are the proposed suggested retail. Buying and the list need the local demo, which is not running in this browser.</p>
+          <p class="notice">Prices shown are the proposed suggested retail. Checkout uses Stripe test mode. No live payment is taken.</p>
         </noscript>
-        <p id="commerce-note" class="notice" hidden></p>
+        <p id="commerce-note" class="notice">Checkout uses Stripe test mode. No live payment is taken.</p>
         <div class="packs">
           <article class="pack">
             <div class="pack__line">
@@ -139,7 +139,7 @@
               <p class="pack__price" data-price="single">€2.80</p>
               <p>One 330 ml can. Choose a flavour.</p>
             </div>
-            <form class="pack__form" data-pack-form="single" action="#where-to-buy" method="post">
+            <form class="pack__form" data-pack-form="single" action="https://buy.stripe.com/test_9B69AM7Je6B07FK82NbMQ02" method="get">
               <label>Flavour
                 <select name="flavourId">
                   <option value="clear-skies">Clear Skies</option>
@@ -157,7 +157,7 @@
               <p class="pack__price" data-price="four-pack">€10.00</p>
               <p>Four cans of one flavour. The easy yes.</p>
             </div>
-            <form class="pack__form" data-pack-form="four-pack" action="#where-to-buy" method="post">
+            <form class="pack__form" data-pack-form="four-pack" action="https://buy.stripe.com/test_00w14g2oU3oO2lqerbbMQ00" method="get">
               <label>Flavour
                 <select name="flavourId">
                   <option value="clear-skies">Clear Skies</option>
@@ -175,7 +175,7 @@
               <p class="pack__price" data-price="twelve-pack">€27.00</p>
               <p>Twelve cans. One flavour, or a mix.</p>
             </div>
-            <form class="pack__form" data-pack-form="twelve-pack" action="#where-to-buy" method="post">
+            <form class="pack__form" data-pack-form="twelve-pack" action="https://buy.stripe.com/test_14A3cofbGe3sf8c4QBbMQ01" method="get">
               <fieldset>
                 <legend>Flavour</legend>
                 <div class="mode-choice">

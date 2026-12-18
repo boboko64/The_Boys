@@ -33,3 +33,8 @@ Updates:
 - Added `demo/halcyon/`, the guided run for Halcyon, a canned sparkling drink.
 - Added [`demo/README.md`](demo/README.md) so a judge can find each bot's output.
 - Root README links to that demo. The team explanation is unchanged.
+
+## 2026-12-18 (Halcyon Stripe test links)
+
+- The published pack buttons open Stripe test payment links. No live payment is taken.
+- The on-page note says checkout uses Stripe test mode.

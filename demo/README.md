@@ -16,7 +16,7 @@ Open the published pages first, then the brand file, then the can.
 
 - **The live site is private.** Website Builder reported [https://halcyon-b4bc.apps.grok.bot](https://halcyon-b4bc.apps.grok.bot). Fetching that URL without signing in returns a sign-in page.
 - **The published site is the darker poster.** Files are in [`halcyon/site-publish/`](halcyon/site-publish/). The brand proposal specifies a porcelain ground. [`halcyon/site/`](halcyon/site/) follows that. [`halcyon/site-dark/`](halcyon/site-dark/) and `site-publish/` use a carbon ground. The briefs do not record a user approval of the darker layout.
-- **Checkout takes no payment.** Stripe test checkout is not connected. The backend runs in `local-test` and serves its own checkout page. A buy action on the site says it is a local demo.
+- **Buy buttons open Stripe test checkout.** The published packs use payment links from the Stripe test sandbox "Cursor hackathon sandbox": [single can, €2.80](https://buy.stripe.com/test_9B69AM7Je6B07FK82NbMQ02), [4-pack, €10.00](https://buy.stripe.com/test_00w14g2oU3oO2lqerbbMQ00), [12-pack, €27.00](https://buy.stripe.com/test_14A3cofbGe3sf8c4QBbMQ01). No live payment is taken. Stripe Tax is not enabled. The backend's own checkout is still local-test and takes no payment until a Stripe test key is set.
 - **Prices are proposed.** Single 330 ml can €2.80, 4-pack €10.00, 12-pack €27.00. The identity file marks them as suggested retail.
 - **The Mazed file is a draft.** Nothing in [`halcyon/support/mazed-voice-agent.md`](halcyon/support/mazed-voice-agent.md) was configured on Mazed. No phone number was deployed and no call was placed.
 - **The campaign is a draft.** [`halcyon/marketing/launch-campaign.md`](halcyon/marketing/launch-campaign.md) was not published or posted.
@@ -85,7 +85,7 @@ python3 -m http.server 5173 --bind 127.0.0.1 --directory demo/halcyon/site-publi
 
 Open `http://127.0.0.1:5173`. Swap `site-publish` for `site` or `site-dark` to see the other versions. Use port `3000`, `5173`, or `4173` if you also run the API. Those are the origins the backend allows.
 
-The page calls `http://localhost:8788` for the catalogue, checkout, and newsletter. If that API is down, the page keeps the proposed prices and says ordering is only available in the local demo. A page served over HTTPS cannot call that localhost API.
+The page calls `http://localhost:8788` for the catalogue and the newsletter. If that API is down, the page keeps the proposed prices. Pack buttons do not use that API. Each one opens a Stripe test payment link: a single can, a 4-pack, or a 12-pack. Stripe still asks for a flavour on its page. The flavour chosen on the Halcyon page is sent as `client_reference_id` when the browser allows it. Checkout opens even when that reference is missing. A page served over HTTPS cannot call `http://localhost:8788`.
 
 ## Backend
 
