@@ -4,6 +4,8 @@
 
 You don't need a terminal, design skills or copywriting skills. You talk to one bot, and it runs the other six.
 
+**[Watch the demo video](https://youtu.be/2KkSutjkl98)**
+
 ## Finished demo
 
 A guided run for **Halcyon**, a canned sparkling drink, is in [`demo/`](demo/README.md). Start with [`demo/README.md`](demo/README.md). It links the brand proposal, the logo and label files, the site, the local backend, the Mazed support script, and the launch-campaign draft.
