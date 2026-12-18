@@ -4,6 +4,12 @@
 
 You don't need a terminal, design skills or copywriting skills. You talk to one bot, and it runs the other six.
 
+## Finished demo
+
+A guided run for **Halcyon**, a canned sparkling drink, is in [`demo/`](demo/README.md). Start with [`demo/README.md`](demo/README.md). It links the brand proposal, the logo and label files, three versions of the site, the local backend, the Mazed support draft, and the launch-campaign draft.
+
+Website Builder reported the live site at [https://halcyon-b4bc.apps.grok.bot](https://halcyon-b4bc.apps.grok.bot). That site is private: fetching it without signing in returns a sign-in page. The published pages are a darker poster design. Checkout in the demo is local. Stripe test checkout is not connected, and no payment is taken.
+
 ## How the team works
 
 ```mermaid
@@ -49,6 +55,7 @@ The design follows [`brand-web-design`](.cursor/skills/brand-web-design/SKILL.md
 
 | Path | What it is |
 | --- | --- |
+| [`demo/`](demo/README.md) | Halcyon, the finished guided run, with a guide for judges |
 | [`bots/`](bots/) | Each bot's role, word for word as it runs in Grok |
 | [`team.json`](team.json) | The same roster in machine-readable form |
 | [`site/index.html`](site/index.html) | The demo site template the Website Builder fills |

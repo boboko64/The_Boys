@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Halcyon. Sparkling calm, issued daily.</title>
+  <meta name="description" content="Halcyon is a canned sparkling drink. Three flavours. Clear Skies, Low Static, and Pleasant Forecast.">
+  <meta name="theme-color" content="#1A1A18">
+  <meta name="color-scheme" content="dark">
+  <meta property="og:title" content="Halcyon. Sparkling calm, issued daily.">
+  <meta property="og:description" content="A canned sparkling drink. Three flavours. All of them fine.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Halcyon. Sparkling calm, issued daily.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="assets/og.png">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="assets/favicon-16.png" sizes="16x16" type="image/png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="preload" href="assets/fonts/barlow-condensed-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/hero-clear-skies.jpg" as="image">
+  <link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="site-header">
+    <div class="shell header__row">
+      <a class="wordmark" href="index.html">
+        <img class="logo" src="assets/logo-colour-reversed.svg" width="617" height="127" alt="Halcyon">
+      </a>
+      <nav class="nav" aria-label="Page">
+        <a href="#flavours">Flavours</a>
+        <a href="#where-to-buy">Packs</a>
+        <a href="#questions">Questions</a>
+      </nav>
+    </div>
+  </header>
+  <main id="content">
+    <section class="hero" aria-labelledby="hero-heading">
+      <div class="hero__stage">
+        <div id="checkout-return" class="return" hidden tabindex="-1">
+          <h2>Checkout status</h2>
+          <p id="checkout-return-text" aria-live="polite"></p>
+          <ul id="checkout-return-items"></ul>
+        </div>
+        <div class="hero__intro">
+          <p class="kicker"><span class="kicker__mark" aria-hidden="true"></span> Refreshment department</p>
+          <h1 id="hero-heading">Halcyon.<span class="h1-break">Sparkling calm,<br>issued daily.</span></h1>
+        </div>
+        <div class="hero__lockup">
+          <div class="hero__copy">
+            <div class="hero__meta">
+              <p class="lede">A canned sparkling drink. Three flavours, each one a status report.</p>
+              <p class="hero__action"><a class="button button--signal" href="#where-to-buy">See the packs</a></p>
+              <p class="facts">
+                <span>330 ml</span>
+                <span id="hero-price">From €2.80 suggested retail</span>
+              </p>
+            </div>
+            <ol class="hero__flavours">
+              <li><a href="#flavours"><span>01</span> Clear Skies</a></li>
+              <li><a href="#flavours"><span>02</span> Low Static</a></li>
+              <li><a href="#flavours"><span>03</span> Pleasant Forecast</a></li>
+            </ol>
+          </div>
+          <figure class="hero__can">
+            <img src="assets/hero-clear-skies.jpg" width="2000" height="1500" alt="A person holding a can of Halcyon Clear Skies, sparkling citrus." fetchpriority="high" decoding="async">
+            <figcaption class="hero__caption">Clear Skies. Sparkling citrus.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="band manifesto" aria-labelledby="manifesto-heading">
+      <div class="shell">
+        <h2 id="manifesto-heading">A note from the department</h2>
+        <p>Calm has been approved, bottled, and issued at 330 ml. There are three flavours. The department is composed about it, which is part of the point.</p>
+        <blockquote>Three flavours. All of them fine. More than fine, according to Halcyon.</blockquote>
+        <p>Please enjoy responsibly. Enjoyment is encouraged.</p>
+      </div>
+    </section>
+
+    <div class="shell">
+      <section class="section" id="flavours" aria-labelledby="flavours-heading">
+        <h2 id="flavours-heading">Three flavours</h2>
+        <p class="section-intro">Clear Skies, Low Static, and Pleasant Forecast.</p>
+        <ol class="catalogue">
+          <li class="flavour" data-flavour="clear-skies">
+            <p class="index">01</p>
+            <div>
+              <h3 data-name>Clear Skies</h3>
+              <p class="profile" data-profile>Sparkling citrus</p>
+              <p data-blurb>Bright, the optimistic default.</p>
+            </div>
+          </li>
+          <li class="flavour" data-flavour="low-static">
+            <p class="index">02</p>
+            <div>
+              <h3 data-name>Low Static</h3>
+              <p class="profile" data-profile>Sparkling cucumber and mint</p>
+              <p data-blurb>The quiet one.</p>
+            </div>
+          </li>
+          <li class="flavour" data-flavour="pleasant-forecast">
+            <p class="index">03</p>
+            <div>
+              <h3 data-name>Pleasant Forecast</h3>
+              <p class="profile" data-profile>Sparkling stone fruit</p>
+              <p data-blurb>Soft, a little sweet, announced as good news.</p>
+            </div>
+          </li>
+        </ol>
+        <div class="flavour-spread">
+          <figure class="spread__primary">
+            <img src="assets/hero-low-static.jpg" width="2000" height="1500" alt="A person holding a can of Halcyon Low Static, sparkling cucumber and mint." decoding="async">
+            <figcaption>Low Static. The quiet one.</figcaption>
+          </figure>
+          <figure class="spread__secondary">
+            <img src="assets/hero-pleasant-forecast.jpg" width="2000" height="1500" alt="A person holding a can of Halcyon Pleasant Forecast, sparkling stone fruit." decoding="async">
+            <figcaption>Pleasant Forecast. Announced as good news.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="section" id="where-to-buy" aria-labelledby="buy-heading">
+        <h2 id="buy-heading">Where to buy</h2>
+        <p class="section-intro">Three packs. The 4-pack is the easy yes. The 12-pack is the sensible corporate order.</p>
+        <noscript>
+          <p class="notice">Prices shown are the proposed suggested retail. Buying and the list need the local demo, which is not running in this browser.</p>
+        </noscript>
+        <p id="commerce-note" class="notice" hidden></p>
+        <div class="packs">
+          <article class="pack">
+            <div class="pack__line">
+              <h3>Single can</h3>
+              <p class="pack__price" data-price="single">€2.80</p>
+              <p>One 330 ml can. Choose a flavour.</p>
+            </div>
+            <form class="pack__form" data-pack-form="single" action="#where-to-buy" method="post">
+              <label>Flavour
+                <select name="flavourId">
+                  <option value="clear-skies">Clear Skies</option>
+                  <option value="low-static">Low Static</option>
+                  <option value="pleasant-forecast">Pleasant Forecast</option>
+                </select>
+              </label>
+              <button class="button button--carbon" type="submit">Buy a single can</button>
+              <p class="form-status" role="status"></p>
+            </form>
+          </article>
+          <article class="pack">
+            <div class="pack__line">
+              <h3>4-pack</h3>
+              <p class="pack__price" data-price="four-pack">€10.00</p>
+              <p>Four cans of one flavour. The easy yes.</p>
+            </div>
+            <form class="pack__form" data-pack-form="four-pack" action="#where-to-buy" method="post">
+              <label>Flavour
+                <select name="flavourId">
+                  <option value="clear-skies">Clear Skies</option>
+                  <option value="low-static">Low Static</option>
+                  <option value="pleasant-forecast">Pleasant Forecast</option>
+                </select>
+              </label>
+              <button class="button button--carbon" type="submit">Buy a 4-pack</button>
+              <p class="form-status" role="status"></p>
+            </form>
+          </article>
+          <article class="pack">
+            <div class="pack__line">
+              <h3>12-pack</h3>
+              <p class="pack__price" data-price="twelve-pack">€27.00</p>
+              <p>Twelve cans. One flavour, or a mix.</p>
+            </div>
+            <form class="pack__form" data-pack-form="twelve-pack" action="#where-to-buy" method="post">
+              <fieldset>
+                <legend>Flavour</legend>
+                <div class="mode-choice">
+                  <label><input type="radio" name="mode" value="single" checked> One flavour</label>
+                  <label><input type="radio" name="mode" value="mix"> A mix</label>
+                </div>
+              </fieldset>
+              <div class="single-fields" data-single-fields>
+                <label>Flavour
+                  <select name="flavourId">
+                    <option value="clear-skies">Clear Skies</option>
+                    <option value="low-static">Low Static</option>
+                    <option value="pleasant-forecast">Pleasant Forecast</option>
+                  </select>
+                </label>
+              </div>
+              <div class="mix-fields" data-mix-fields hidden>
+                <p>Two or three flavours. The cans must add up to 12.</p>
+                <div class="mix-rows" data-mix-rows>
+                  <label><span>Clear Skies</span><input type="number" min="0" max="12" step="1" value="0" inputmode="numeric" autocomplete="off" data-cans="clear-skies"></label>
+                  <label><span>Low Static</span><input type="number" min="0" max="12" step="1" value="0" inputmode="numeric" autocomplete="off" data-cans="low-static"></label>
+                  <label><span>Pleasant Forecast</span><input type="number" min="0" max="12" step="1" value="0" inputmode="numeric" autocomplete="off" data-cans="pleasant-forecast"></label>
+                </div>
+                <p class="mix-total" data-mix-total aria-live="polite">0 of 12 cans.</p>
+              </div>
+              <button class="button button--carbon" type="submit">Buy a 12-pack</button>
+              <p class="form-status" role="status"></p>
+            </form>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" id="questions" aria-labelledby="faq-heading">
+        <h2 id="faq-heading">Questions</h2>
+        <div class="faq">
+          <div class="faq__item">
+            <h3>
+              <button type="button" id="faq-q1" aria-expanded="false" aria-controls="faq-1">
+                What is Halcyon?
+                <span data-icon aria-hidden="true">+</span>
+              </button>
+            </h3>
+            <div class="faq__answer" id="faq-1" role="region" aria-labelledby="faq-q1" hidden>
+              <p>Halcyon is a canned sparkling drink. Sparkling calm, issued daily.</p>
+            </div>
+          </div>
+          <div class="faq__item">
+            <h3>
+              <button type="button" id="faq-q2" aria-expanded="false" aria-controls="faq-2">
+                What are the three flavours?
+                <span data-icon aria-hidden="true">+</span>
+              </button>
+            </h3>
+            <div class="faq__answer" id="faq-2" role="region" aria-labelledby="faq-q2" hidden>
+              <p>Clear Skies is sparkling citrus. Low Static is sparkling cucumber and mint. Pleasant Forecast is sparkling stone fruit.</p>
+            </div>
+          </div>
+          <div class="faq__item">
+            <h3>
+              <button type="button" id="faq-q3" aria-expanded="false" aria-controls="faq-3">
+                What size is the can?
+                <span data-icon aria-hidden="true">+</span>
+              </button>
+            </h3>
+            <div class="faq__answer" id="faq-3" role="region" aria-labelledby="faq-q3" hidden>
+              <p>Each can is 330 ml.</p>
+            </div>
+          </div>
+          <div class="faq__item">
+            <h3>
+              <button type="button" id="faq-q4" aria-expanded="false" aria-controls="faq-4">
+                What do the packs cost?
+                <span data-icon aria-hidden="true">+</span>
+              </button>
+            </h3>
+            <div class="faq__answer" id="faq-4" role="region" aria-labelledby="faq-q4" hidden>
+              <p id="faq-prices">Suggested retail. A single 330 ml can is €2.80. A 4-pack is €10.00. A 12-pack is €27.00.</p>
+            </div>
+          </div>
+          <div class="faq__item">
+            <h3>
+              <button type="button" id="faq-q5" aria-expanded="false" aria-controls="faq-5">
+                Can the 12-pack be mixed?
+                <span data-icon aria-hidden="true">+</span>
+              </button>
+            </h3>
+            <div class="faq__answer" id="faq-5" role="region" aria-labelledby="faq-q5" hidden>
+              <p>Yes. A 12-pack is one flavour or mixed.</p>
+            </div>
+          </div>
+          <div class="faq__item">
+            <h3>
+              <button type="button" id="faq-q6" aria-expanded="false" aria-controls="faq-6">
+                What is the point?
+                <span data-icon aria-hidden="true">+</span>
+              </button>
+            </h3>
+            <div class="faq__answer" id="faq-6" role="region" aria-labelledby="faq-q6" hidden>
+              <p>Calm is the point. Please enjoy responsibly. Enjoyment is encouraged.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="shell">
+      <div class="footer__grid">
+        <div class="footer__brand">
+          <a class="wordmark" href="index.html">
+            <img class="logo" src="assets/logo-colour-reversed.svg" width="617" height="127" alt="Halcyon">
+          </a>
+          <p>Please enjoy responsibly. Enjoyment is encouraged.</p>
+        </div>
+        <form id="newsletter" action="#newsletter" method="post">
+          <h2>Department updates</h2>
+          <p>An occasional note, when there is something to issue.</p>
+          <label for="newsletter-email">Email
+            <input id="newsletter-email" name="email" type="email" autocomplete="email" required>
+          </label>
+          <button class="button button--porcelain" type="submit">Join the list</button>
+          <p id="newsletter-status" class="form-status" role="status"></p>
+        </form>
+      </div>
+      <nav class="legal-nav" aria-label="Legal">
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+        <a href="imprint.html">Imprint</a>
+      </nav>
+      <p class="fine">A demo site. Legal details will be added before launch.</p>
+    </div>
+  </footer>
+  <script src="js/config.js"></script>
+  <script src="js/site.js"></script>
+</body>
+</html>

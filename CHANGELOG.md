@@ -27,3 +27,9 @@ Updates:
 - `website-builder`: the role now starts from the template.
 - README: added the pitch, a team diagram and the Mazed voice support section.
 - Added `mazed-customer-support`, the Mazed customer support bot.
+
+## 2026-12-18 (Halcyon demo)
+
+- Added `demo/halcyon/`, the guided run for Halcyon, a canned sparkling drink.
+- Added [`demo/README.md`](demo/README.md) so a judge can find each bot's output.
+- Root README links to that demo. The team explanation is unchanged.
